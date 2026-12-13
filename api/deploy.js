@@ -9,6 +9,11 @@ export default async function handler(req, res) {
   if (!KEY) return res.json({ success: false, error: 'HEROKU_API_KEY is NOT SET in Vercel!' });
   const headers = { 'Authorization': `Bearer ${KEY}`, 'Accept': 'application/vnd.heroku+json; version=3', 'Content-Type': 'application/json' };
   try {
+    // SHURU ME HI CHECK - Agar App Name pehle se hai to turant cancel
+    const checkRes = await fetch(`https://api.heroku.com/apps/${cleanName}`, { headers });
+    if (checkRes.status === 200) {
+      return res.json({ success: false, error: 'This App Name Is Already Taken! Please Try Another Name - e.g: ' + cleanName + '-123' });
+    }
     const setupRes = await fetch('https://api.heroku.com/app-setups', { method: 'POST', headers, body: JSON.stringify({
       app: { name: cleanName, stack: 'container' },
       source_blob: { url: 'https://codeload.github.com/MR-SAQLAIN/levanter-deploy/tar.gz/refs/heads/main' },
