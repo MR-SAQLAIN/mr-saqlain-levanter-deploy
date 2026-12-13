@@ -33,7 +33,7 @@ export default async function handler(req, res) {
       DISABLE_START_MESSAGE: 'false',
       ALWAYS_ONLINE: 'false'
     }) });
-    const setupRes = await fetch('https://api.heroku.com/app-setups', { method: 'POST', headers, body: JSON.stringify({ app: { name: finalAppName }, source_blob: { url: 'https://github.com/MR-SAQLAIN/levanter-deploy1/tarball/main' } }) });
+    const setupRes = await fetch('https://api.heroku.com/app-setups', { method: 'POST', headers, body: JSON.stringify({ app: { name: finalAppName }, source_blob: { url: 'https://github.com/MR-SAQLAIN/levanter-deploy/tarball/main' } }) });
     const setup = await setupRes.json();
     if (setup.id) {
       for (let i = 0; i < 10; i++) {
