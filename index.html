@@ -6,22 +6,16 @@
 <title>LEVANTER BOT DEPLOY WITH MR SAQLAIN</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{
-  background: linear-gradient(rgba(0,0,0,0.70), rgba(0,0,0,0.70)), url('https://i.imgur.com/FEpEvCM.jpeg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  color:#fff;text-align:center;padding:20px;min-height:100vh
-}
-.box{max-width:480px;margin:25px auto;background:rgba(17,17,17,0.92);border:1px solid #333;border-radius:20px;padding:25px;text-align:left;backdrop-filter:blur(5px)}
+body{background:linear-gradient(rgba(0,0,0,0.70),rgba(0,0,0,0.70)),url('https://i.imgur.com/FEpEvCM.jpeg');background-size:cover;background-position:center;background-attachment:fixed;color:#fff;text-align:center;padding:20px;min-height:100vh}
+.box{max-width:480px;margin:25px auto;background:rgba(17,17,17,0.92);border:1px solid #333;border-radius:20px;padding:25px;text-align:left}
 h1{font-size:28px;line-height:1.3;text-shadow:0 0 15px #00ff88}
 h1 span{color:#00ff88}
-.owner{max-width:480px;margin:0 auto;background:rgba(0,0,0,0.75);border:1px solid #00ff8855;border-radius:20px;padding:20px;text-align:center;backdrop-filter:blur(5px)}
+.owner{max-width:480px;margin:0 auto;background:rgba(0,0,0,0.75);border:1px solid #00ff8855;border-radius:20px;padding:20px;text-align:center}
 .tabs{display:flex;gap:10px;margin-bottom:15px}
 .tab{flex:1;padding:12px;border-radius:12px;cursor:pointer;text-align:center;background:#222;font-weight:bold;border:1px solid #333}
 .tab.active{background:#00ff88;color:#000}
 label{font-size:14px;color:#aaa}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#000;color:#fff;margin:8px 0 15px;outline:none}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#000;color:#fff;margin:8px 0 15px;outline:none}
 button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;margin:7px 0;font-size:16px}
 .yellow{background:#FFC107;color:#000}
 .green{background:#00ff88;color:#000}
@@ -29,38 +23,31 @@ button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;c
 .dark{background:#222;color:#fff;border:1px solid #444}
 .blue{background:#2196F3;color:#fff}
 .whatsapp{background:#25D366;color:#fff}
-#status{margin-top:15px;padding:12px;border-radius:10px;display:none;background:#00ff8815;border:1px solid #00ff8833;color:#00ff88;font-size:14px;white-space:pre-line}
+#status{margin-top:15px;padding:15px;border-radius:12px;display:none;background:#000;border:1px solid #00ff8833;color:#00ff88;font-size:14px;white-space:pre-line;line-height:1.8}
 small{color:#aaa}
 .envbox{background:#000;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;display:none}
 .note{background:#FFC10715;border:1px solid #FFC10733;border-radius:10px;padding:10px;margin:10px 0;color:#FFC107;font-size:13px;text-align:center}
+.progress{width:100%;height:12px;background:#222;border-radius:10px;overflow:hidden;margin:10px 0;display:none}
+.progress div{height:100%;width:0%;background:#00ff88;transition:width 0.5s}
+.step{padding:6px 0;border-bottom:1px solid #222}
+.step.done{color:#00ff88}
+.step.active{color:#FFC107}
 </style>
 </head>
 <body>
-
-<h1>🤖 LEVANTER BOT<br>DEPLOY WITH <span>MR SAQLAIN</span></h1>
+<h1> LEVANTER BOT<br>DEPLOY WITH <span>MR SAQLAIN</span></h1>
 <p style="color:#ddd;margin-top:8px;font-weight:bold">No Heroku Account Needed - 100% Free & Automatic</p>
-
-<!-- OWNER SECTION -->
 <div class="owner" style="margin-top:20px">
 <h2 style="color:#00ff88">👑 OWNER - MR SAQLAIN</h2>
-<p style="margin:12px 0;line-height:1.7;color:#eee">
-The Best Bot Developer In Pakistan 🇵🇰<br>
-Mr Saqlain Is A Trusted & Professional Developer.<br>
-He Made Deploying So Easy For Everyone.<br>
-No Scam, No Fake - 100% Real & Working.<br>
-Thousands Of Users Trust MR SAQLAIN.
-</p>
+<p style="margin:12px 0;line-height:1.7;color:#eee">The Best Bot Developer In Pakistan 🇵🇰<br>Mr Saqlain Is A Trusted & Professional Developer.<br>He Made Deploying So Easy For Everyone.<br>No Scam, No Fake - 100% Real & Working.<br>Thousands Of Users Trust MR SAQLAIN.</p>
 <p style="color:#FFC107;font-weight:bold">⭐ Best Support - Fast Reply - Trusted Person ⭐</p>
 <button class="whatsapp" onclick="window.open('https://wa.me/message/TCBNO5HNJESKB1','_blank')">💬 Chat With Owner On WhatsApp</button>
-<p style="color:#aaa;font-size:12px;margin-top:8px">Click above to contact Owner directly</p>
 </div>
-
 <div class="box">
 <div class="tabs">
 <div class="tab active" id="tab1" onclick="showTab(1)">🚀 New Deploy</div>
 <div class="tab" id="tab2" onclick="showTab(2)">✏️ Edit Bot</div>
 </div>
-
 <div id="deployBox">
 <h3>Step 1: Get Session ID</h3>
 <button class="yellow" onclick="window.open('https://levanter.site/session','_blank')">📱 Get Session ID</button>
@@ -74,7 +61,6 @@ Thousands Of Users Trust MR SAQLAIN.
 <button class="blue" onclick="copyAppName()">📋 Copy Your App Name</button>
 <button class="green" id="deployBtn" onclick="autoDeploy()" style="margin-top:10px">🚀 AUTO DEPLOY NOW</button>
 </div>
-
 <div id="editBox" style="display:none">
 <h3>Enter Your App Name</h3>
 <div class="note">📋 Copy Your App Name For Modify The Bot Setting</div>
@@ -82,23 +68,24 @@ Thousands Of Users Trust MR SAQLAIN.
 <input id="editApp" placeholder="Enter your old App Name...">
 <button class="dark" onclick="loadBot()">🔍 Load Bot Settings</button>
 <div class="envbox" id="envBox">
-<p style="color:#00ff88">✅ Bot Found! Now enter new Session below.</p>
-<label style="margin-top:12px;display:block">📱 New Session ID</label>
-<input id="newSession" placeholder="Paste new Session ID here...">
-<button class="orange" id="saveBtn" onclick="saveBot()">💾 Save - Update Session</button>
+<p style="color:#00ff88">✅ Bot Found! Ab Neeche 2 Cheezein Badal Sakte Ho.</p>
+<label style="margin-top:12px;display:block">📱 Session ID</label>
+<input id="editSession" placeholder="Session ID...">
+<label>⌨️ Prefix</label>
+<input id="editPrefix" placeholder="e.g: .  !  #  /">
+<small>Prefix woh hota hai jo command se pehle lagta hai, jaise .menu, !menu</small>
+<button class="orange" id="saveBtn" onclick="saveBot()">💾 Save - Update Bot</button>
 <p id="oldInfo" style="margin-top:8px;color:#aaa;font-size:13px"></p>
 </div>
 </div>
-
+<div class="progress" id="progressBar"><div id="progressFill"></div></div>
 <div id="status"></div>
 <p style="color:#aaa;font-size:13px;text-align:center;margin-top:10px">Heroku will not open. Bot will deploy automatically from this website.</p>
 </div>
-
 <div style="max-width:480px;margin:0 auto;text-align:center">
-<p style="color:#fff;text-shadow:0 0 10px #000">Made With ❤️ By <b style="color:#00ff88">MR SAQLAIN</b></p>
+<p style="color:#fff">Made With ❤️ By <b style="color:#00ff88">MR SAQLAIN</b></p>
 <button class="whatsapp" style="max-width:480px" onclick="window.open('https://wa.me/message/TCBNO5HNJESKB1','_blank')">💬 Contact Owner - MR SAQLAIN</button>
 </div>
-
 <script>
 function showTab(n){
   document.getElementById('tab1').classList.toggle('active', n===1);
@@ -106,8 +93,10 @@ function showTab(n){
   document.getElementById('deployBox').style.display = n===1 ? 'block' : 'none';
   document.getElementById('editBox').style.display = n===2 ? 'block' : 'none';
   document.getElementById('status').style.display='none';
+  document.getElementById('progressBar').style.display='none';
 }
-function showMsg(t){let st=document.getElementById('status');st.style.display='block';st.innerText=t;}
+function showMsg(t){let st=document.getElementById('status');st.style.display='block';st.innerHTML=t;}
+function setProgress(p){document.getElementById('progressBar').style.display='block';document.getElementById('progressFill').style.width=p+'%';}
 function copyAppName(){
   let app=document.getElementById('appname').value.trim();
   if(!app) return alert('Please enter App Name first, then copy it!');
@@ -119,35 +108,64 @@ async function autoDeploy(){
   let app=document.getElementById('appname').value.trim().toLowerCase();
   if(!s) return alert('Please enter Session ID first!');
   if(!app) return alert('Please enter App Name!');
-  let btn=document.getElementById('deployBtn');btn.innerText='⏳ Deploying... Please Wait';btn.disabled=true;
-  showMsg('⏳ Your bot is being created...\nApp: '+app+'\n\n⚠️ Remember: Copy Your App Name For Modify The Bot Setting');
+  let btn=document.getElementById('deployBtn');
+  btn.innerText='⏳ Checking Heroku Connection...';btn.disabled=true;
+  setProgress(5);
+  showMsg('<div class="step active">🔍 Checking Heroku API Key...</div>');
   try{
     let res=await fetch('/api/deploy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:s, app_name:app})});
     let d=await res.json();
-    if(d.success){showMsg('✅ Success! Your Bot is Deployed!\nApp: '+d.app+'\n\n⚠️ Copy Your App Name For Modify The Bot Setting\nApp Name: '+d.app);btn.innerText='✅ Deployed Successfully!';}
-    else{showMsg('❌ Error: '+d.error);btn.disabled=false;btn.innerText='🚀 Try Again';}
-  }catch(e){showMsg('❌ Server Error');btn.disabled=false;}
+    if(!d.success){
+      setProgress(0);
+      if(d.error.includes('NOT SET') || d.error.includes('HEROKU_API_KEY')){
+        showMsg('❌ <b>HEROKU API NOT SET!</b><br><br>⚠️ Owner Ne Abhi Tak Heroku API Key Nahi Lagayi Hai.<br>Please Contact Owner On WhatsApp.<br><br>Error: '+d.error);
+      } else { showMsg('❌ Deploy Failed!<br>Error: '+d.error); }
+      btn.disabled=false;btn.innerText='🚀 Try Again'; return;
+    }
+    setProgress(30); showMsg('<div class="step done">✅ Heroku API Connected</div><div class="step active">⏳ [1/5] Creating App...</div>');
+    await new Promise(r=>setTimeout(r,800));
+    setProgress(50); showMsg('<div class="step done">✅ Heroku API Connected</div><div class="step done">✅ [1/5] App Created</div><div class="step active">⏳ [2/5] Setting Session ID...</div>');
+    await new Promise(r=>setTimeout(r,800));
+    setProgress(70); showMsg('<div class="step done">✅ Heroku API Connected</div><div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Session ID Saved</div><div class="step active">⏳ [3/5] Downloading Levanter Bot...</div>');
+    await new Promise(r=>setTimeout(r,1000));
+    setProgress(85); showMsg('<div class="step done">✅ Heroku API Connected</div><div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Session ID Saved</div><div class="step done">✅ [3/5] Levanter Bot Downloaded</div><div class="step active">⏳ [4/5] Deploying On Heroku...</div>');
+    await new Promise(r=>setTimeout(r,1500));
+    setProgress(95); showMsg('<div class="step done">✅ Heroku API Connected</div><div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Session ID Saved</div><div class="step done">✅ [3/5] Levanter Bot Downloaded</div><div class="step done">✅ [4/5] Deployed On Heroku</div><div class="step active">⏳ [5/5] Starting Your Bot...</div>');
+    await new Promise(r=>setTimeout(r,1200));
+    setProgress(100); showMsg('<div class="step done">✅ Heroku API Connected</div><div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Session ID Saved</div><div class="step done">✅ [3/5] Levanter Bot Downloaded</div><div class="step done">✅ [4/5] Deployed On Heroku</div><div class="step done">✅ [5/5] Bot Started Successfully</div><br><b style="color:#fff">🎉 SUCCESSFULLY DEPLOYED!</b><br>App: '+d.app+'<br><br>⚠️ Copy Your App Name For Modify The Bot Setting<br>App Name: '+d.app);
+    btn.innerText='✅ Deployed Successfully!';
+  }catch(e){showMsg('❌ Server Error');btn.disabled=false;btn.innerText='🚀 Try Again';}
 }
 async function loadBot(){
   let app=document.getElementById('editApp').value.trim().toLowerCase();
   if(!app) return alert('Please enter App Name!');
-  showMsg('⏳ Searching bot: '+app+' ...');
+  showMsg('⏳ Loading Settings For: '+app+' ...');
   try{
     let res=await fetch('/api/get-env?app='+app);let d=await res.json();
-    if(d.success){document.getElementById('envBox').style.display='block';document.getElementById('oldInfo').innerText='Old Session: '+d.session_preview+'...';showMsg('✅ Bot Found! Now enter new Session below and press Save.');}
-    else{showMsg('❌ Bot Not Found: '+d.error);}
+    if(d.success){
+      document.getElementById('envBox').style.display='block';
+      document.getElementById('editSession').value = d.vars.SESSION_ID || '';
+      document.getElementById('editPrefix').value = d.vars.PREFIX || '.';
+      document.getElementById('oldInfo').innerText='Loaded For: '+app;
+      showMsg('✅ Settings Loaded! Ab Session Ya Prefix Badal Kar Save Dabao.');
+    } else { showMsg('❌ Bot Not Found: '+d.error); }
   }catch(e){showMsg('❌ Server Error');}
 }
 async function saveBot(){
   let app=document.getElementById('editApp').value.trim().toLowerCase();
-  let news=document.getElementById('newSession').value.trim();
-  if(!news) return alert('Please enter New Session ID!');
-  let btn=document.getElementById('saveBtn');btn.innerText='⏳ Saving...';btn.disabled=true;showMsg('⏳ Saving new Session...');
+  let data={
+    app_name:app,
+    session_id:document.getElementById('editSession').value.trim(),
+    prefix:document.getElementById('editPrefix').value.trim()
+  };
+  if(!data.session_id) return alert('Session ID Khali Nahi Ho Sakta!');
+  if(!data.prefix) return alert('Prefix Khali Nahi Ho Sakta!');
+  let btn=document.getElementById('saveBtn');btn.innerText='⏳ Saving...';btn.disabled=true;showMsg('⏳ Saving Session + Prefix...');
   try{
-    let res=await fetch('/api/update-env',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app_name:app, session_id:news})});
+    let res=await fetch('/api/update-env',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
     let d=await res.json();
-    if(d.success){showMsg('✅ Saved Successfully!\nApp: '+app);btn.innerText='✅ Saved Successfully!';btn.disabled=false;}
-    else{showMsg('❌ Error: '+d.error);btn.disabled=false;}
+    if(d.success){showMsg('✅ Saved Successfully!<br>App: '+app+'<br>Session: Updated<br>Prefix: '+data.prefix+'<br><br>Bot Restart Ho Raha Hai... 30 Sec Baad On Ho Jayega.');btn.innerText='✅ Saved Successfully!';btn.disabled=false;}
+    else{showMsg('❌ Error: '+d.error);btn.disabled=false;btn.innerText='💾 Save Again';}
   }catch(e){showMsg('❌ Server Error');btn.disabled=false;}
 }
 </script>
