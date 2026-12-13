@@ -36,7 +36,13 @@ export default async function handler(req, res) {
       }
     }) });
     const setup = await setupRes.json();
-    if (!setup.id) return res.json({ success: false, error: 'App Setup Failed: ' + JSON.stringify(setup) });
+    if (!setup.id) {
+      let errMsg = JSON.stringify(setup);
+      if (errMsg.toLowerCase().includes('taken') || errMsg.toLowerCase().includes('already') || errMsg.toLowerCase().includes('name')) {
+        return res.json({ success: false, error: 'This App Name Is Already Taken! Please Try Another Name - e.g: ' + cleanName + '-123' });
+      }
+      return res.json({ success: false, error: 'App Setup Failed: ' + errMsg });
+    }
     return res.json({ success: true, app: cleanName, setup_id: setup.id });
   } catch (e) { return res.json({ success: false, error: e.message }); }
 }
