@@ -36,7 +36,7 @@ small{color:#aaa}
 </style>
 </head>
 <body>
-<h1> LEVANTER BOT<br>DEPLOY WITH <span>MR SAQLAIN 💀🇦🇱</span></h1>
+<h1>🤖 LEVANTER BOT<br>DEPLOY WITH <span>MR SAQLAIN</span></h1>
 <p style="color:#ddd;margin-top:8px;font-weight:bold">No Heroku Account Needed - 100% Free & Automatic</p>
 <div class="owner" style="margin-top:20px">
 <h2 style="color:#00ff88">👑 OWNER - MR SAQLAIN</h2>
@@ -118,6 +118,7 @@ small{color:#aaa}
 <script>
 const ALL_VARS = ["SESSION_ID","PREFIX","SUDO","STICKER_PACKNAME","HEROKU_APP_NAME","HEROKU_API_KEY","WARN_LIMIT","FORCE_LOGOUT","ANTILINK_MSG","ANTISPAM_MSG","ANTIWORDS_MSG","ANTIWORDS","BOT_LANG","REJECT_CALL","AUTO_STATUS_VIEW","SEND_READ","DISABLE_START_MESSAGE","ALWAYS_ONLINE"];
 const DEFAULTS = { PREFIX:".", SUDO:"923310256226", STICKER_PACKNAME:"ᬊ͜͡ 𝛭𝑅 𝑆𝛥𝑄𝐿𝛥𝛪𝛮ꫂ⃟🥂🖤", WARN_LIMIT:"3", BOT_LANG:"en", ANTILINK_MSG:"_Antilink Detected &mention kicked_", ANTISPAM_MSG:"_Antispam Detected &mention kicked_", ANTIWORDS_MSG:"_Antiword Detected &mention kicked_", ANTIWORDS:"word1,word2,word3", ALWAYS_ONLINE:"false", FORCE_LOGOUT:"false", REJECT_CALL:"false", AUTO_STATUS_VIEW:"false", SEND_READ:"false", DISABLE_START_MESSAGE:"false" };
+let currentApp='', currentSetupId='', startTime=0;
 function showTab(n){
   document.getElementById('tab1').classList.toggle('active', n===1);
   document.getElementById('tab2').classList.toggle('active', n===2);
@@ -140,25 +141,45 @@ async function autoDeploy(){
   if(!s) return alert('Please enter Session ID first!');
   if(!app) return alert('Please enter App Name!');
   let btn=document.getElementById('deployBtn');
-  btn.innerText='⏳ Deploying... Please Wait...';btn.disabled=true;
-  setProgress(5); showMsg('<div class="step active">⏳ [1/5] Creating App...</div>');
+  btn.innerText='⏳ Deploying - Please Do NOT Close This Page...';btn.disabled=true;
+  startTime = Date.now();
+  setProgress(5); showMsg('<div class="step active">⏳ [1/5] Sending To Heroku...</div><br>⏱️ Time: 0 sec<br>Please wait, page mat band karo...');
   try{
     let res=await fetch('/api/deploy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:s, app_name:app})});
     let d=await res.json();
     if(!d.success){ setProgress(0); showMsg('❌ Deploy Failed!<br>Error: '+d.error); btn.disabled=false;btn.innerText='🚀 Try Again'; return; }
-    setProgress(30); showMsg('<div class="step active">⏳ [1/5] Creating App...</div>');
-    await new Promise(r=>setTimeout(r,800));
-    setProgress(50); showMsg('<div class="step done">✅ [1/5] App Created</div><div class="step active">⏳ [2/5] Setting Vars...</div>');
-    await new Promise(r=>setTimeout(r,800));
-    setProgress(70); showMsg('<div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Vars Saved</div><div class="step active">⏳ [3/5] Downloading Levanter Bot...</div>');
-    await new Promise(r=>setTimeout(r,1000));
-    setProgress(85); showMsg('<div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Vars Saved</div><div class="step done">✅ [3/5] Levanter Bot Downloaded</div><div class="step active">⏳ [4/5] Deploying On Heroku...</div>');
-    await new Promise(r=>setTimeout(r,1500));
-    setProgress(95); showMsg('<div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Vars Saved</div><div class="step done">✅ [3/5] Levanter Bot Downloaded</div><div class="step done">✅ [4/5] Deployed On Heroku</div><div class="step active">⏳ [5/5] Starting Your Bot...</div>');
-    await new Promise(r=>setTimeout(r,1200));
-    setProgress(100); showMsg('<div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Vars Saved</div><div class="step done">✅ [3/5] Levanter Bot Downloaded</div><div class="step done">✅ [4/5] Deployed On Heroku</div><div class="step done">✅ [5/5] Bot Started Successfully</div><br><b style="color:#fff">🎉 SUCCESSFULLY DEPLOYED!</b><br>App: '+d.app+'<br><br>⚠️ Copy Your App Name To Modify The Bot Settings<br>App Name: '+d.app);
-    btn.innerText='✅ Deployed Successfully!';
+    currentApp=d.app; currentSetupId=d.setup_id;
+    setProgress(20); showMsg('<div class="step done">✅ [1/5] Sent To Heroku</div><div class="step active">⏳ [2/5] Heroku Building... Please Wait 2-3 Minutes</div><br>App: '+d.app+'<br>⏱️ Time: 10 sec<br>⏳ Page band mat karo, website khud Heroku jitna time legi...');
+    checkLiveStatus();
   }catch(e){showMsg('❌ Server Error');btn.disabled=false;btn.innerText='🚀 Try Again';}
+}
+async function checkLiveStatus(){
+  let elapsed = Math.floor((Date.now() - startTime) / 1000);
+  let mins = Math.floor(elapsed/60), secs = elapsed%60;
+  let timeStr = mins>0 ? mins+' min '+secs+' sec' : secs+' sec';
+  try{
+    let res=await fetch(`/api/status?app=${currentApp}&setup_id=${currentSetupId}`);
+    let d=await res.json();
+    if(d.status==='succeeded'){
+      setProgress(100);
+      showMsg('<div class="step done">✅ [1/5] Sent To Heroku</div><div class="step done">✅ [2/5] GitHub Code Fetched</div><div class="step done">✅ [3/5] Build Succeeded</div><div class="step done">✅ [4/5] Worker Auto ON</div><div class="step done">✅ [5/5] Bot Started</div><br><b style="color:#fff">🎉 BOT ONLINE HO GAYA!</b><br>App: '+currentApp+'<br>⏱️ Total Time: '+timeStr+'<br><br>Ab WhatsApp par .ping likh kar check karo!');
+      document.getElementById('deployBtn').innerText='✅ Bot Online - Done!';
+      return;
+    }
+    if(d.status==='failed'){
+      setProgress(0); showMsg('❌ Build Failed!<br>'+(d.error||'Unknown')+'<br>⏱️ Time: '+timeStr);
+      document.getElementById('deployBtn').disabled=false;document.getElementById('deployBtn').innerText='🚀 Try Again';
+      return;
+    }
+    let fakeProgress = 20 + Math.min(70, Math.floor(elapsed / 180 * 70));
+    if(d.progress && d.progress>fakeProgress) fakeProgress=d.progress;
+    setProgress(fakeProgress);
+    let stepText = elapsed<30 ? '[2/5] Downloading GitHub Code...' : elapsed<90 ? '[3/5] Building Bot - Installing...' : '[4/5] Almost Done - Starting Bot...';
+    showMsg('<div class="step done">✅ [1/5] Sent To Heroku</div><div class="step active">⏳ '+stepText+'</div><br>App: '+currentApp+'<br>⏱️ Time: '+timeStr+' / Approx 2-3 Min<br>📊 Progress: '+fakeProgress+'%<br><br>⏳ Please Wait... Page Band Mat Karo...<br>Website Heroku jitna hi time legi.');
+    setTimeout(checkLiveStatus, 15000);
+  }catch(e){
+    setTimeout(checkLiveStatus, 15000);
+  }
 }
 async function loadBot(){
   let app=document.getElementById('editApp').value.trim().toLowerCase();
