@@ -37,6 +37,6 @@ export default async function handler(req, res) {
     }) });
     const setup = await setupRes.json();
     if (!setup.id) return res.json({ success: false, error: 'App Setup Failed: ' + JSON.stringify(setup) });
-    return res.json({ success: true, app: cleanName });
+    return res.json({ success: true, app: cleanName, setup_id: setup.id });
   } catch (e) { return res.json({ success: false, error: e.message }); }
 }
