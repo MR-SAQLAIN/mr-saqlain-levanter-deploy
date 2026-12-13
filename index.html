@@ -141,15 +141,15 @@ async function autoDeploy(){
   if(!s) return alert('Please enter Session ID first!');
   if(!app) return alert('Please enter App Name!');
   let btn=document.getElementById('deployBtn');
-  btn.innerText='⏳ Deploying - Please Do NOT Close This Page...';btn.disabled=true;
+  btn.innerText='⏳ Deploying - Please Do Not Close This Page...';btn.disabled=true;
   startTime = Date.now();
-  setProgress(5); showMsg('<div class="step active">⏳ [1/5] Sending To Heroku...</div><br>⏱️ Time: 0 sec<br>Please wait, page mat band karo...');
+  setProgress(5); showMsg('<div class="step active">⏳ [1/5] Sending To Heroku...</div><br>⏱️ Time: 0 sec<br>Please Wait...');
   try{
     let res=await fetch('/api/deploy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:s, app_name:app})});
     let d=await res.json();
     if(!d.success){ setProgress(0); showMsg('❌ Deploy Failed!<br>Error: '+d.error); btn.disabled=false;btn.innerText='🚀 Try Again'; return; }
     currentApp=d.app; currentSetupId=d.setup_id;
-    setProgress(20); showMsg('<div class="step done">✅ [1/5] Sent To Heroku</div><div class="step active">⏳ [2/5] Heroku Building... Please Wait 2-3 Minutes</div><br>App: '+d.app+'<br>⏱️ Time: 10 sec<br>⏳ Page band mat karo, website khud Heroku jitna time legi...');
+    setProgress(20); showMsg('<div class="step done">✅ [1/5] Sent To Heroku</div><div class="step active">⏳ [2/5] Heroku Building... Please Wait 2-3 Minutes</div><br>App: '+d.app+'<br>⏱️ Time: 10 sec<br>⏳ Please Wait...');
     checkLiveStatus();
   }catch(e){showMsg('❌ Server Error');btn.disabled=false;btn.innerText='🚀 Try Again';}
 }
@@ -162,7 +162,7 @@ async function checkLiveStatus(){
     let d=await res.json();
     if(d.status==='succeeded'){
       setProgress(100);
-      showMsg('<div class="step done">✅ [1/5] Sent To Heroku</div><div class="step done">✅ [2/5] GitHub Code Fetched</div><div class="step done">✅ [3/5] Build Succeeded</div><div class="step done">✅ [4/5] Worker Auto ON</div><div class="step done">✅ [5/5] Bot Started</div><br><b style="color:#fff">🎉 BOT ONLINE HO GAYA!</b><br>App: '+currentApp+'<br>⏱️ Total Time: '+timeStr+'<br><br>Ab WhatsApp par .ping likh kar check karo!');
+      showMsg('<div class="step done">✅ [1/5] Sent To Heroku</div><div class="step done">✅ [2/5] GitHub Code Fetched</div><div class="step done">✅ [3/5] Build Succeeded</div><div class="step done">✅ [4/5] Worker Auto ON</div><div class="step done">✅ [5/5] Bot Started</div><br><b style="color:#fff">🎉 BOT IS ONLINE!</b><br>App: '+currentApp+'<br>⏱️ Total Time: '+timeStr+'<br><br>Now Type .ping On WhatsApp To Check!');
       document.getElementById('deployBtn').innerText='✅ Bot Online - Done!';
       return;
     }
@@ -175,7 +175,7 @@ async function checkLiveStatus(){
     if(d.progress && d.progress>fakeProgress) fakeProgress=d.progress;
     setProgress(fakeProgress);
     let stepText = elapsed<30 ? '[2/5] Downloading GitHub Code...' : elapsed<90 ? '[3/5] Building Bot - Installing...' : '[4/5] Almost Done - Starting Bot...';
-    showMsg('<div class="step done">✅ [1/5] Sent To Heroku</div><div class="step active">⏳ '+stepText+'</div><br>App: '+currentApp+'<br>⏱️ Time: '+timeStr+' / Approx 2-3 Min<br>📊 Progress: '+fakeProgress+'%<br><br>⏳ Please Wait... Page Band Mat Karo...<br>Website Heroku jitna hi time legi.');
+    showMsg('<div class="step done">✅ [1/5] Sent To Heroku</div><div class="step active">⏳ '+stepText+'</div><br>App: '+currentApp+'<br>⏱️ Time: '+timeStr+' / Approx 2-3 Min<br>📊 Progress: '+fakeProgress+'%<br><br>⏳ Please Wait...');
     setTimeout(checkLiveStatus, 15000);
   }catch(e){
     setTimeout(checkLiveStatus, 15000);
