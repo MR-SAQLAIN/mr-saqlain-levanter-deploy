@@ -8,6 +8,6 @@ export default async function handler(req, res) {
     const r = await fetch(`https://api.heroku.com/apps/${app}/config-vars`, { headers });
     const data = await r.json();
     if (!data.SESSION_ID) return res.json({ success: false, error: 'SESSION_ID not found - Bot Not Found' });
-    return res.json({ success: true, vars: { SESSION_ID: data.SESSION_ID, PREFIX: data.PREFIX || '.' } });
+    return res.json({ success: true, vars: data });
   } catch (e) { return res.json({ success: false, error: e.message }); }
 }
