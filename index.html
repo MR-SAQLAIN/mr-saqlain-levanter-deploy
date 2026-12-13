@@ -36,7 +36,7 @@ small{color:#aaa}
 </style>
 </head>
 <body>
-<h1>🤖 LEVANTER BOT<br>DEPLOY WITH <span>MR SAQLAIN</span></h1>
+<h1>LEVANTER BOT<br>DEPLOY WITH <span>MR SAQLAIN</span></h1>
 <p style="color:#ddd;margin-top:8px;font-weight:bold">No Heroku Account Needed - 100% Free & Automatic</p>
 <div class="owner" style="margin-top:20px">
 <h2 style="color:#00ff88">👑 OWNER - MR SAQLAIN</h2>
@@ -58,7 +58,7 @@ small{color:#aaa}
 <label>📛 App Name</label>
 <input id="appname" placeholder="e.g: saqlain-bot, my-bot-123...">
 <small>Only lowercase letters, numbers and - allowed. No spaces.</small>
-<div class="note">⚠️ Copy Your App Name To Modify The Bot Settings<br>App Name Will Automatically Go To HEROKU_APP_NAME.</div>
+<div class="note">⚠️ Copy Your App Name To Modify The Bot Settings</div>
 <button class="blue" onclick="copyAppName()">📋 Copy Your App Name</button>
 <button class="green" id="deployBtn" onclick="autoDeploy()" style="margin-top:10px">🚀 AUTO DEPLOY NOW</button>
 </div>
@@ -70,7 +70,6 @@ small{color:#aaa}
 <button class="dark" onclick="loadBot()">🔍 Load All Bot Settings</button>
 <div class="envbox" id="envBox">
 <p style="color:#00ff88">✅ Bot Found! All Vars Are Below - Same As app.json.</p>
-
 <p class="var-title">🔑 MAIN SETTINGS</p>
 <label>📱 Session ID *</label>
 <input id="e_SESSION_ID" placeholder="Session ID...">
@@ -85,7 +84,6 @@ small{color:#aaa}
 <label>🔑 Heroku API Key (Auto Default)</label>
 <input id="e_HEROKU_API_KEY" placeholder="Auto - Will Come From Default" readonly style="background:#111;color:#888">
 <small>Heroku App Name and API Key are set automatically, no need to change them.</small>
-
 <p class="var-title">⚙️ SETTINGS</p>
 <label>🌐 Bot Language</label>
 <input id="e_BOT_LANG" placeholder="en">
@@ -99,7 +97,6 @@ small{color:#aaa}
 <input id="e_ANTISPAM_MSG" placeholder="_Antispam Detected &mention kicked_">
 <label>🚫 Antiwords Message</label>
 <input id="e_ANTIWORDS_MSG" placeholder="_Antiword Detected &mention kicked_">
-
 <p class="var-title">🔘 ON / OFF - All Are False By Default</p>
 <label>🟢 Always Online</label><select id="e_ALWAYS_ONLINE"><option value="false">false</option><option value="true">true</option></select>
 <label>🚪 Force Logout</label><select id="e_FORCE_LOGOUT"><option value="false">false</option><option value="true">true</option></select>
@@ -107,7 +104,6 @@ small{color:#aaa}
 <label>👀 Auto Status View</label><select id="e_AUTO_STATUS_VIEW"><option value="false">false</option><option value="true">true</option></select>
 <label>✔️ Send Read (Blue Tick)</label><select id="e_SEND_READ"><option value="false">false</option><option value="true">true</option></select>
 <label>🔕 Disable Start Message</label><select id="e_DISABLE_START_MESSAGE"><option value="false">false</option><option value="true">true</option></select>
-
 <button class="orange" id="saveBtn" onclick="saveBot()">💾 Save All - Update Bot</button>
 <p id="oldInfo" style="margin-top:8px;color:#aaa;font-size:13px"></p>
 </div>
@@ -145,23 +141,23 @@ async function autoDeploy(){
   if(!s) return alert('Please enter Session ID first!');
   if(!app) return alert('Please enter App Name!');
   let btn=document.getElementById('deployBtn');
-  btn.innerText='⏳ Checking Heroku Connection...';btn.disabled=true;
-  setProgress(5); showMsg('<div class="step active">🔍 Checking Heroku API Key...</div>');
+  btn.innerText='⏳ Deploying... Please Wait...';btn.disabled=true;
+  setProgress(5); showMsg('<div class="step active">⏳ [1/5] Creating App...</div>');
   try{
     let res=await fetch('/api/deploy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:s, app_name:app})});
     let d=await res.json();
     if(!d.success){ setProgress(0); showMsg('❌ Deploy Failed!<br>Error: '+d.error); btn.disabled=false;btn.innerText='🚀 Try Again'; return; }
-    setProgress(30); showMsg('<div class="step done">✅ Heroku API Connected</div><div class="step active">⏳ [1/5] Creating App...</div>');
+    setProgress(30); showMsg('<div class="step active">⏳ [1/5] Creating App...</div>');
     await new Promise(r=>setTimeout(r,800));
-    setProgress(50); showMsg('<div class="step done">✅ Heroku API Connected</div><div class="step done">✅ [1/5] App Created</div><div class="step active">⏳ [2/5] Setting Vars...</div>');
+    setProgress(50); showMsg('<div class="step done">✅ [1/5] App Created</div><div class="step active">⏳ [2/5] Setting Vars...</div>');
     await new Promise(r=>setTimeout(r,800));
-    setProgress(70); showMsg('<div class="step done">✅ Heroku API Connected</div><div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Vars Saved</div><div class="step active">⏳ [3/5] Downloading Levanter Bot...</div>');
+    setProgress(70); showMsg('<div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Vars Saved</div><div class="step active">⏳ [3/5] Downloading Levanter Bot...</div>');
     await new Promise(r=>setTimeout(r,1000));
-    setProgress(85); showMsg('<div class="step done">✅ Heroku API Connected</div><div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Vars Saved</div><div class="step done">✅ [3/5] Levanter Bot Downloaded</div><div class="step active">⏳ [4/5] Deploying On Heroku...</div>');
+    setProgress(85); showMsg('<div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Vars Saved</div><div class="step done">✅ [3/5] Levanter Bot Downloaded</div><div class="step active">⏳ [4/5] Deploying On Heroku...</div>');
     await new Promise(r=>setTimeout(r,1500));
-    setProgress(95); showMsg('<div class="step done">✅ Heroku API Connected</div><div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Vars Saved</div><div class="step done">✅ [3/5] Levanter Bot Downloaded</div><div class="step done">✅ [4/5] Deployed On Heroku</div><div class="step active">⏳ [5/5] Starting Your Bot...</div>');
+    setProgress(95); showMsg('<div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Vars Saved</div><div class="step done">✅ [3/5] Levanter Bot Downloaded</div><div class="step done">✅ [4/5] Deployed On Heroku</div><div class="step active">⏳ [5/5] Starting Your Bot...</div>');
     await new Promise(r=>setTimeout(r,1200));
-    setProgress(100); showMsg('<div class="step done">✅ All Done</div><br><b style="color:#fff">🎉 SUCCESSFULLY DEPLOYED!</b><br>App: '+d.app+'<br>HEROKU_APP_NAME: '+d.app+'<br><br>⚠️ Copy Your App Name To Modify The Bot Settings<br>App Name: '+d.app);
+    setProgress(100); showMsg('<div class="step done">✅ [1/5] App Created</div><div class="step done">✅ [2/5] Vars Saved</div><div class="step done">✅ [3/5] Levanter Bot Downloaded</div><div class="step done">✅ [4/5] Deployed On Heroku</div><div class="step done">✅ [5/5] Bot Started Successfully</div><br><b style="color:#fff">🎉 SUCCESSFULLY DEPLOYED!</b><br>App: '+d.app+'<br><br>⚠️ Copy Your App Name To Modify The Bot Settings<br>App Name: '+d.app);
     btn.innerText='✅ Deployed Successfully!';
   }catch(e){showMsg('❌ Server Error');btn.disabled=false;btn.innerText='🚀 Try Again';}
 }
