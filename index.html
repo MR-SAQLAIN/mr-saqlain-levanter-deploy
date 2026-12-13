@@ -7,56 +7,45 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{
-  background:linear-gradient(45deg,#000,#0a2a1a,#000,#1a0033,#000);
-  background-size:400% 400%;
-  animation:bgMove 10s ease infinite;
+  background:#000 url('https://i.imgur.com/2vQtZBd.jpeg');
+  background-size:cover;background-position:center;background-attachment:fixed;
   color:#fff;text-align:center;padding:20px;min-height:100vh
 }
-@keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.box{max-width:520px;margin:25px auto;background:rgba(17,17,17,0.92);border:2px solid #00ff88;border-radius:20px;padding:25px;text-align:left;animation:boxGlow 2s ease-in-out infinite alternate;box-shadow:0 0 20px #00ff8855}
-@keyframes boxGlow{from{box-shadow:0 0 10px #00ff88}to{box-shadow:0 0 30px #ff00ff,0 0 40px #00ffff}}
-h1{
-  font-size:32px;line-height:1.4;font-weight:900;
-  background:linear-gradient(90deg,#00ff88,#ffff00,#ff00ff,#00ffff,#00ff88);
-  background-size:300% 100%;
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  animation:rainbow 3s linear infinite;
-}
-@keyframes rainbow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
-.owner{max-width:520px;margin:0 auto;background:rgba(0,0,0,0.75);border:2px solid #ff00ff;border-radius:20px;padding:20px;text-align:center;animation:boxGlow 2s ease-in-out infinite alternate}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(rgba(0,0,0,0.55),rgba(20,0,0,0.85));z-index:-1}
+.box{max-width:520px;margin:25px auto;background:rgba(5,0,0,0.88);border:1px solid #ff1e3c55;border-radius:20px;padding:25px;text-align:left;box-shadow:0 0 25px rgba(255,30,60,0.35)}
+h1{font-size:30px;line-height:1.4;font-weight:900;color:#fff;text-shadow:0 0 20px rgba(255,30,60,0.7), 0 2px 10px #000}
+h1 span{color:#ff1e3c}
+.owner{max-width:520px;margin:0 auto;background:rgba(5,0,0,0.85);border:1px solid #ff1e3c55;border-radius:20px;padding:20px;text-align:center;box-shadow:0 0 20px rgba(255,30,60,0.25)}
 .tabs{display:flex;gap:10px;margin-bottom:15px}
-.tab{flex:1;padding:12px;border-radius:12px;cursor:pointer;text-align:center;background:#222;font-weight:bold;border:1px solid #333;transition:0.3s}
-.tab.active{background:linear-gradient(90deg,#00ff88,#00ffff);color:#000;transform:scale(1.05);box-shadow:0 0 15px #00ff88}
-label{font-size:14px;color:#aaa}
+.tab{flex:1;padding:12px;border-radius:12px;cursor:pointer;text-align:center;background:#1a0a0a;font-weight:bold;border:1px solid #333;color:#fff}
+.tab.active{background:#ff1e3c;color:#fff}
+label{font-size:14px;color:#ccc}
 input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#000;color:#fff;margin:8px 0 15px;outline:none}
-input:focus{border-color:#00ff88;box-shadow:0 0 10px #00ff88}
-button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;margin:7px 0;font-size:16px;transition:0.3s}
-button:hover{transform:scale(1.03)}
-.yellow{background:linear-gradient(90deg,#FFC107,#FF9800);color:#000;animation:btnPulse 1.5s infinite}
-.green{background:linear-gradient(90deg,#00ff88,#00ffff);color:#000;animation:btnPulse 1.5s infinite}
-.orange{background:linear-gradient(90deg,#FF9800,#ff00ff);color:#fff}
+input:focus{border-color:#ff1e3c;box-shadow:0 0 10px rgba(255,30,60,0.5)}
+button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;margin:7px 0;font-size:16px}
+.yellow{background:#FFC107;color:#000}
+.green{background:#ff1e3c;color:#fff}
+.orange{background:#ff1e3c;color:#fff}
 .dark{background:#222;color:#fff;border:1px solid #444}
-.blue{background:linear-gradient(90deg,#2196F3,#00ffff);color:#fff}
-.whatsapp{background:linear-gradient(90deg,#25D366,#00ff88);color:#fff;animation:btnPulse 1.5s infinite}
-@keyframes btnPulse{0%{box-shadow:0 0 5px #00ff88}50%{box-shadow:0 0 20px #00ff88}100%{box-shadow:0 0 5px #00ff88}}
-#status{margin-top:15px;padding:15px;border-radius:12px;display:none;background:#000;border:1px solid #00ff8833;color:#00ff88;font-size:14px;white-space:pre-line;line-height:1.8}
+.blue{background:#222;color:#fff;border:1px solid #555}
+.whatsapp{background:#25D366;color:#fff}
+#status{margin-top:15px;padding:15px;border-radius:12px;display:none;background:#000;border:1px solid #ff1e3c55;color:#ff6b7a;font-size:14px;white-space:pre-line;line-height:1.8}
 small{color:#aaa}
 .envbox{background:#000;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;display:none}
-.note{background:#FFC10715;border:1px solid #FFC10733;border-radius:10px;padding:10px;margin:10px 0;color:#FFC107;font-size:13px;text-align:center;animation:noteBlink 1.5s infinite}
-@keyframes noteBlink{0%,100%{opacity:1}50%{opacity:0.6}}
+.note{background:rgba(255,30,60,0.1);border:1px solid #ff1e3c33;border-radius:10px;padding:10px;margin:10px 0;color:#ff8a9a;font-size:13px;text-align:center}
 .progress{width:100%;height:12px;background:#222;border-radius:10px;overflow:hidden;margin:10px 0;display:none}
-.progress div{height:100%;width:0%;background:linear-gradient(90deg,#00ff88,#ff00ff,#00ffff);transition:width 0.5s}
+.progress div{height:100%;width:0%;background:#ff1e3c;transition:width 0.5s}
 .step{padding:6px 0;border-bottom:1px solid #222}
-.step.done{color:#00ff88}
+.step.done{color:#ff1e3c}
 .step.active{color:#FFC107}
-.var-title{color:#00ff88;font-weight:bold;margin:18px 0 5px;border-bottom:1px solid #333;padding-bottom:5px}
+.var-title{color:#ff1e3c;font-weight:bold;margin:18px 0 5px;border-bottom:1px solid #333;padding-bottom:5px}
 </style>
 </head>
 <body>
-<h1>𝐌𝐑 𝐒𝐀𝐐𝐋𝐀𝐈𝐍 𝐇𝐀𝐂𝐊𝐄𝐑 💀🇦🇱<br>𝐋𝐄𝐕𝐀𝐍𝐓𝐄𝐑 𝐁𝐎𝐓 𝐃𝐄𝐏𝐋𝐎𝐘 🌟</h1>
-<p style="color:#ddd;margin-top:8px;font-weight:bold">No Heroku Account Needed - 100% Free & Automatic</p>
+<h1>𝐌𝐑 𝐒𝐀𝐐𝐋𝐀𝐈𝐍 𝐇𝐀𝐂𝐊𝐄𝐑 💀🇦🇱<br><span>𝐋𝐄𝐕𝐀𝐍𝐓𝐄𝐑 𝐁𝐎𝐓 𝐃𝐄𝐏𝐋𝐎𝐘 🌟</span></h1>
+<p style="color:#ddd;margin-top:8px;font-weight:bold;text-shadow:0 2px 8px #000">Deploy your Levanter bot in seconds - just paste your Session ID and you're online.</p>
 <div class="owner" style="margin-top:20px">
-<h2 style="color:#00ff88">👑 OWNER - MR SAQLAIN</h2>
+<h2 style="color:#ff1e3c">👑 OWNER - MR SAQLAIN</h2>
 <p style="margin:12px 0;line-height:1.7;color:#eee">The Best Bot Developer In Pakistan 🇵🇰<br>Mr Saqlain Is A Trusted & Professional Developer.<br>He Made Deploying So Easy For Everyone.<br>No Scam, No Fake - 100% Real & Working.<br>Thousands Of Users Trust MR SAQLAIN.</p>
 <p style="color:#FFC107;font-weight:bold">⭐ Best Support - Fast Reply - Trusted Person ⭐</p>
 <button class="whatsapp" onclick="window.open('https://wa.me/message/TCBNO5HNJESKB1','_blank')">💬 Chat With Owner On WhatsApp</button>
@@ -128,7 +117,7 @@ small{color:#aaa}
 <div id="status"></div>
 </div>
 <div style="max-width:520px;margin:0 auto;text-align:center">
-<p style="color:#fff">Made With ❤️ By <b style="color:#00ff88">MR SAQLAIN</b></p>
+<p style="color:#fff;text-shadow:0 2px 8px #000">Made With ❤️ By <b style="color:#ff1e3c">MR SAQLAIN</b></p>
 <button class="whatsapp" style="max-width:520px" onclick="window.open('https://wa.me/message/TCBNO5HNJESKB1','_blank')">💬 Contact Owner - MR SAQLAIN</button>
 </div>
 <script>
