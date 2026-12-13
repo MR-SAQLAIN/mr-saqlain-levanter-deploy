@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR SAQLAIN HACKER - Auto Deploy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#050505;color:#fff;text-align:center;padding:20px}
+.box{max-width:480px;margin:25px auto;background:#111;border:1px solid #222;border-radius:20px;padding:25px;text-align:left}
+h1 span{color:#00ff88}
+.tabs{display:flex;gap:10px;margin-bottom:15px}
+.tab{flex:1;padding:12px;border-radius:12px;cursor:pointer;text-align:center;background:#222;font-weight:bold;border:1px solid #333}
+.tab.active{background:#00ff88;color:#000}
+label{font-size:14px;color:#aaa}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#000;color:#fff;margin:8px 0 15px;outline:none}
+button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;margin:7px 0;font-size:16px}
+.yellow{background:#FFC107;color:#000}
+.green{background:#00ff88;color:#000}
+.orange{background:#FF9800;color:#000}
+.dark{background:#222;color:#fff;border:1px solid #444}
+#status{margin-top:15px;padding:12px;border-radius:10px;display:none;background:#00ff8815;border:1px solid #00ff8833;color:#00ff88;font-size:14px;white-space:pre-line}
+small{color:#777}
+.envbox{background:#000;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<h1>🤖 MR SAQLAIN <span>HACKER</span></h1>
+<p style="color:#aaa">Auto Deploy - No Heroku Account Needed</p>
+<div class="box">
+<div class="tabs">
+<div class="tab active" id="tab1" onclick="showTab(1)">🚀 New Deploy</div>
+<div class="tab" id="tab2" onclick="showTab(2)">✏️ Edit Bot</div>
+</div>
+<div id="deployBox">
+<h3>Step 1: Get Session ID</h3>
+<button class="yellow" onclick="window.open('https://levanter.site/session','_blank')">📱 Get Session ID</button>
+<h3 style="margin-top:15px">Step 2: Fill Details</h3>
+<label>📱 Session ID</label>
+<input id="session" placeholder="Paste your Session ID here...">
+<label>📛 App Name</label>
+<input id="appname" placeholder="e.g: saqlain-bot, my-bot-123...">
+<small>Only lowercase letters, numbers and - allowed. No spaces.</small>
+<button class="green" id="deployBtn" onclick="autoDeploy()" style="margin-top:15px">🚀 AUTO DEPLOY NOW</button>
+</div>
+<div id="editBox" style="display:none">
+<h3>Enter Your App Name</h3>
+<label>📛 App Name</label>
+<input id="editApp" placeholder="Enter your old App Name...">
+<button class="dark" onclick="loadBot()">🔍 Load Bot Settings</button>
+<div class="envbox" id="envBox">
+<p style="color:#00ff88">✅ Bot Found! Now enter new Session below.</p>
+<label style="margin-top:12px;display:block">📱 New Session ID</label>
+<input id="newSession" placeholder="Paste new Session ID here...">
+<button class="orange" id="saveBtn" onclick="saveBot()">💾 Save - Update Session</button>
+<p id="oldInfo" style="margin-top:8px;color:#aaa;font-size:13px"></p>
+</div>
+</div>
+<div id="status"></div>
+<p style="color:#777;font-size:13px;text-align:center;margin-top:10px">Heroku will not open. Bot will deploy automatically from this website.</p>
+</div>
+<script>
+function showTab(n){
+  document.getElementById('tab1').classList.toggle('active', n===1);
+  document.getElementById('tab2').classList.toggle('active', n===2);
+  document.getElementById('deployBox').style.display = n===1 ? 'block' : 'none';
+  document.getElementById('editBox').style.display = n===2 ? 'block' : 'none';
+  document.getElementById('status').style.display='none';
+}
+function showMsg(t){
+  let st=document.getElementById('status');
+  st.style.display='block'; st.innerText=t;
+}
+async function autoDeploy(){
+  let s=document.getElementById('session').value.trim();
+  let app=document.getElementById('appname').value.trim().toLowerCase();
+  if(!s) return alert('Please enter Session ID first!');
+  if(!app) return alert('Please enter App Name!');
+  if(app.length < 3) return alert('App Name must be at least 3 characters!');
+  if(!/^[a-z0-9-]+$/.test(app)) return alert('App Name: Only a-z, 0-9 and - allowed, No spaces!');
+  let btn=document.getElementById('deployBtn');
+  btn.innerText='⏳ Deploying... Please Wait'; btn.disabled=true;
+  showMsg('⏳ Your bot is being created...\nApp: '+app);
+  try{
+    let res=await fetch('/api/deploy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:s, app_name:app})});
+    let d=await res.json();
+    if(d.success){ showMsg('✅ Success! Your Bot is Deployed!\nApp: '+d.app+'\nCheck your WhatsApp, bot will be online soon.'); btn.innerText='✅ Deployed Successfully!'; }
+    else{ showMsg('❌ Error: '+d.error); btn.disabled=false; btn.innerText='🚀 Try Again'; }
+  }catch(e){ showMsg('❌ Server Error'); btn.disabled=false; }
+}
+async function loadBot(){
+  let app=document.getElementById('editApp').value.trim().toLowerCase();
+  if(!app) return alert('Please enter App Name!');
+  showMsg('⏳ Searching bot: '+app+' ...');
+  try{
+    let res=await fetch('/api/get-env?app='+app);
+    let d=await res.json();
+    if(d.success){
+      document.getElementById('envBox').style.display='block';
+      document.getElementById('oldInfo').innerText='Old Session: '+d.session_preview+'...';
+      showMsg('✅ Bot Found! Now enter new Session below and press Save.');
+    } else {
+      showMsg('❌ Bot Not Found: '+d.error+'\nDid you type correct App Name?');
+    }
+  }catch(e){ showMsg('❌ Server Error'); }
+}
+async function saveBot(){
+  let app=document.getElementById('editApp').value.trim().toLowerCase();
+  let news=document.getElementById('newSession').value.trim();
+  if(!news) return alert('Please enter New Session ID!');
+  let btn=document.getElementById('saveBtn');
+  btn.innerText='⏳ Saving...'; btn.disabled=true;
+  showMsg('⏳ Saving new Session...');
+  try{
+    let res=await fetch('/api/update-env',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app_name:app, session_id:news})});
+    let d=await res.json();
+    if(d.success){
+      showMsg('✅ Saved Successfully!\nApp: '+app+'\nYour bot will restart with new Session in 1 minute.');
+      btn.innerText='✅ Saved Successfully!';
+      btn.disabled=false;
+    } else {
+      showMsg('❌ Error: '+d.error); btn.disabled=false; btn.innerText='💾 Try Again';
+    }
+  }catch(e){ showMsg('❌ Server Error'); btn.disabled=false; }
+}
+</script>
+</body>
+</html>
