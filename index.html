@@ -28,6 +28,7 @@ button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;c
 .orange{background:#ff1e3c;color:#fff}
 .dark{background:#222;color:#fff;border:1px solid #444}
 .blue{background:#222;color:#fff;border:1px solid #555}
+.pairBtn{background:#00C853;color:#fff;border:1px solid #00E676}
 .whatsapp{background:#25D366;color:#fff}
 .deleteBtn{background:#ff0000;color:#fff;border:1px solid #ff5555}
 .deleteBtn:hover{background:#cc0000}
@@ -42,12 +43,65 @@ small{color:#aaa}
 .step.done{color:#ff1e3c}
 .step.active{color:#FFC107}
 .var-title{color:#ff1e3c;font-weight:bold;margin:18px 0 5px;border-bottom:1px solid #333;padding-bottom:5px}
-/* SESSION POPUP WINDOW - MR SAQLAIN */
 #sessionPopup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:9999;justify-content:center;align-items:center;padding:10px}
 #sessionPopup .popupBox{background:#fff;width:100%;max-width:520px;height:88%;border-radius:15px;overflow:hidden;position:relative}
 #sessionPopup .closeBtn{position:absolute;top:8px;right:10px;background:#ff0000;color:#fff;border:none;padding:7px 12px;border-radius:7px;cursor:pointer;z-index:10;width:auto;font-size:14px}
 #sessionPopup iframe{width:100%;height:100%;border:none}
+iframe[src*="ads"], iframe[src*="doubleclick"], .ads, .ad, .advertisement, .popup-ad, [id*="google_ads"] { display:none !important; }
 </style>
+<!-- ADBLOCKER + POPUP BLOCKER - MR SAQLAIN -->
+<script>
+(function(){
+  var oldOpen = window.open;
+  window.open = function(url){
+    if(!url) return null;
+    if(url.includes('wa.me') || url.includes('whatsapp.com')){
+      return oldOpen.apply(this, arguments);
+    }
+    console.log('Ad Popup Blocked:', url);
+    return null;
+  };
+  window.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if(a && a.href && !a.href.includes('wa.me') && !a.href.includes('levanter') && !a.href.includes('mr-saqlain') && !a.href.includes('#')){
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+  }, true);
+})();
+</script>
+<script>
+var blockedAds = ['doubleclick','googlesyndication','adsense','popads','popunder','adsterra','propellerads','exoclick','adcash','clickadu','popcash','adskeeper','mgid','taboola','outbrain','monetag','ad-maven','onclickads'];
+var origCreate = document.createElement;
+document.createElement = function(tag){
+  var el = origCreate.apply(this, arguments);
+  if(tag.toLowerCase() === 'script'){
+    var origSet = Object.getOwnPropertyDescriptor(window.HTMLScriptElement.prototype, 'src').set;
+    Object.defineProperty(el, 'src', {
+      set: function(v){
+        for(var i=0;i<blockedAds.length;i++){
+          if(v && v.toLowerCase().includes(blockedAds[i])){
+            console.log('Ad Script Blocked:', v);
+            return;
+          }
+        }
+        return origSet.call(this, v);
+      }
+    });
+  }
+  return el;
+};
+setInterval(function(){
+  var selectors = ['iframe[src*="ads"]','iframe[src*="doubleclick"]','div[id*="ads"]','div[class*="ads-"]','.ad-container','.popup-ad','[id^="ad-"]'];
+  selectors.forEach(function(s){
+    document.querySelectorAll(s).forEach(function(e){
+      if(e.id === 'sessionFrame') return;
+      e.remove();
+    });
+  });
+}, 1000);
+</script>
 </head>
 <body>
 <h1>𝗠𝗥 𝗦𝗔𝗤𝗟𝗔𝗜𝗡💀🇦🇱<br><span>⚜️𝗟𝗘𝗩𝗔𝗡𝗧𝗘𝗥 𝗗𝗘𝗣𝗟𝗢𝗬⚜️</span></h1>
@@ -67,7 +121,7 @@ small{color:#aaa}
 
 <div id="deployBox">
 <h3>Step 1: Get Session ID</h3>
-<button class="yellow" onclick="openSession()">📱 Get Session ID</button>
+<button class="pairBtn" onclick="openPair()">🔗 PAIR BOT</button>
 <h3 style="margin-top:15px">Step 2: Fill Details</h3>
 <label>📱 Session ID</label>
 <input id="session" placeholder="Paste your Session ID here...">
@@ -143,11 +197,11 @@ small{color:#aaa}
 <button class="whatsapp" style="max-width:520px" onclick="window.open('https://wa.me/message/TCBNO5HNJESKB1','_blank')">💬 Contact Owner - MR SAQLAIN</button>
 </div>
 
-<!-- SESSION POPUP WINDOW -->
+<!-- PAIR BOT POPUP WINDOW -->
 <div id="sessionPopup">
   <div class="popupBox">
     <button class="closeBtn" onclick="closeSession()">X CLOSE</button>
-    <iframe id="sessionFrame" src=""></iframe>
+    <iframe id="sessionFrame" src="" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
   </div>
 </div>
 
@@ -155,7 +209,7 @@ small{color:#aaa}
 const ALL_VARS = ["SESSION_ID","PREFIX","SUDO","STICKER_PACKNAME","HEROKU_APP_NAME","HEROKU_API_KEY","WARN_LIMIT","FORCE_LOGOUT","ANTILINK_MSG","ANTISPAM_MSG","ANTIWORDS_MSG","ANTIWORDS","BOT_LANG","REJECT_CALL","AUTO_STATUS_VIEW","SEND_READ","DISABLE_START_MESSAGE","ALWAYS_ONLINE"];
 const DEFAULTS = { PREFIX:".", SUDO:"923310256226", STICKER_PACKNAME:"ᬊ͜͡ 𝛭𝑅 𝑆𝛥𝑄𝐿𝛥𝛪𝛮ꫂ⃟🥂🖤", WARN_LIMIT:"3", BOT_LANG:"en", ANTILINK_MSG:"_Antilink Detected &mention kicked_", ANTISPAM_MSG:"_Antispam Detected &mention kicked_", ANTIWORDS_MSG:"_Antiword Detected &mention kicked_", ANTIWORDS:"word1,word2,word3", ALWAYS_ONLINE:"false", FORCE_LOGOUT:"false", REJECT_CALL:"false", AUTO_STATUS_VIEW:"false", SEND_READ:"false", DISABLE_START_MESSAGE:"false" };
 let currentApp='', currentSetupId='', startTime=0;
-function openSession(){
+function openPair(){
   document.getElementById('sessionFrame').src = 'https://levanter.site/session';
   document.getElementById('sessionPopup').style.display = 'flex';
 }
