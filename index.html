@@ -16,8 +16,8 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:
 h1{font-size:30px;line-height:1.4;font-weight:900;color:#fff;text-shadow:0 0 20px rgba(255,30,60,0.7), 0 2px 10px #000}
 h1 span{color:#ff1e3c}
 .owner{max-width:520px;margin:0 auto;background:rgba(5,0,0,0.85);border:1px solid #ff1e3c55;border-radius:20px;padding:20px;text-align:center;box-shadow:0 0 20px rgba(255,30,60,0.25)}
-.tabs{display:flex;gap:6px;margin-bottom:15px;flex-wrap:wrap}
-.tab{flex:1;padding:11px 4px;border-radius:12px;cursor:pointer;text-align:center;background:#1a0a0a;font-weight:bold;border:1px solid #333;color:#fff;font-size:13px;min-width:100px}
+.tabs{display:flex;gap:8px;margin-bottom:15px}
+.tab{flex:1;padding:12px 5px;border-radius:12px;cursor:pointer;text-align:center;background:#1a0a0a;font-weight:bold;border:1px solid #333;color:#fff;font-size:14px}
 .tab.active{background:#ff1e3c;color:#fff}
 label{font-size:14px;color:#ccc}
 input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#000;color:#fff;margin:8px 0 15px;outline:none}
@@ -42,8 +42,6 @@ small{color:#aaa}
 .step.done{color:#ff1e3c}
 .step.active{color:#FFC107}
 .var-title{color:#ff1e3c;font-weight:bold;margin:18px 0 5px;border-bottom:1px solid #333;padding-bottom:5px}
-.pairBox{background:#000;border:1px solid #ff1e3c55;border-radius:12px;padding:15px;margin-top:10px;text-align:center;display:none}
-.pairCode{font-size:36px;font-weight:900;letter-spacing:8px;color:#FFC107;margin:10px 0}
 </style>
 </head>
 <body>
@@ -57,32 +55,14 @@ small{color:#aaa}
 </div>
 <div class="box">
 <div class="tabs">
-<div class="tab active" id="tab0" onclick="showTab(0)">📱 Get Session ID</div>
-<div class="tab" id="tab1" onclick="showTab(1)">🚀 New Deploy</div>
+<div class="tab active" id="tab1" onclick="showTab(1)">🚀 Deploy Bot</div>
 <div class="tab" id="tab2" onclick="showTab(2)">✏️ Edit Bot</div>
-<div class="tab" id="tab3" onclick="showTab(3)">🗑️ Delete</div>
+<div class="tab" id="tab3" onclick="showTab(3)">🗑️ Delete Bot</div>
 </div>
 
-<!-- SESSION ID - SAME WEBSITE -->
-<div id="sessionBox">
-<h3>📱 Get Session ID</h3>
-<div class="note">Enter your WhatsApp Number, your Pair Code will appear here.</div>
-<label>📱 WhatsApp Number (With Country Code)</label>
-<input id="sessionNumber" placeholder="e.g: 923310256226" type="tel">
-<button class="yellow" id="pairBtn" onclick="getPairCodeInline()">📱 GET PAIR CODE</button>
-<div class="pairBox" id="pairBox">
-<p style="color:#FFC107;font-weight:bold">✅ Your Pair Code:</p>
-<div class="pairCode" id="pairCodeText">--------</div>
-<p style="color:#ddd;font-size:13px;line-height:1.6">1. Open WhatsApp > Linked Devices > Link a Device<br>2. Tap Link with phone number<br>3. Enter the Code above<br>4. You will get Session ID, copy it and paste it in Deploy tab</p>
-<button class="green" onclick="copyPairCode()">📋 Copy Pair Code</button>
-<button class="blue" onclick="showTab(1)">➡️ Deploy Now</button>
-</div>
-<p style="color:#aaa;font-size:12px;text-align:center;margin-top:10px">Pair Code will expire in 60 seconds, please enter it quickly.</p>
-</div>
-
-<div id="deployBox" style="display:none">
+<div id="deployBox">
 <h3>Step 1: Get Session ID</h3>
-<button class="yellow" onclick="showTab(0)">📱 Get Session ID - From Here</button>
+<button class="yellow" onclick="window.open('https://levanter.site/session','_blank')">📱 Get Session ID</button>
 <h3 style="margin-top:15px">Step 2: Fill Details</h3>
 <label>📱 Session ID</label>
 <input id="session" placeholder="Paste your Session ID here...">
@@ -91,7 +71,7 @@ small{color:#aaa}
 <small>Only lowercase letters, numbers and - allowed. No spaces.</small>
 <div class="note">⚠️ Copy Your App Name To Modify The Bot Settings</div>
 <button class="blue" onclick="copyAppName()">📋 Copy Your App Name</button>
-<button class="green" id="deployBtn" onclick="autoDeploy()" style="margin-top:10px">🚀 CLICK TO DEPLOY BOT NOW</button>
+<button class="green" id="deployBtn" onclick="autoDeploy()" style="margin-top:10px">🚀 CLICK TO DEPLOY YOUR BOT</button>
 </div>
 
 <div id="editBox" style="display:none">
@@ -161,13 +141,10 @@ small{color:#aaa}
 const ALL_VARS = ["SESSION_ID","PREFIX","SUDO","STICKER_PACKNAME","HEROKU_APP_NAME","HEROKU_API_KEY","WARN_LIMIT","FORCE_LOGOUT","ANTILINK_MSG","ANTISPAM_MSG","ANTIWORDS_MSG","ANTIWORDS","BOT_LANG","REJECT_CALL","AUTO_STATUS_VIEW","SEND_READ","DISABLE_START_MESSAGE","ALWAYS_ONLINE"];
 const DEFAULTS = { PREFIX:".", SUDO:"923310256226", STICKER_PACKNAME:"ᬊ͜͡ 𝛭𝑅 𝑆𝛥𝑄𝐿𝛥𝛪𝛮ꫂ⃟🥂🖤", WARN_LIMIT:"3", BOT_LANG:"en", ANTILINK_MSG:"_Antilink Detected &mention kicked_", ANTISPAM_MSG:"_Antispam Detected &mention kicked_", ANTIWORDS_MSG:"_Antiword Detected &mention kicked_", ANTIWORDS:"word1,word2,word3", ALWAYS_ONLINE:"false", FORCE_LOGOUT:"false", REJECT_CALL:"false", AUTO_STATUS_VIEW:"false", SEND_READ:"false", DISABLE_START_MESSAGE:"false" };
 let currentApp='', currentSetupId='', startTime=0;
-let currentPairCode='';
 function showTab(n){
-  document.getElementById('tab0').classList.toggle('active', n===0);
   document.getElementById('tab1').classList.toggle('active', n===1);
   document.getElementById('tab2').classList.toggle('active', n===2);
   document.getElementById('tab3').classList.toggle('active', n===3);
-  document.getElementById('sessionBox').style.display = n===0 ? 'block' : 'none';
   document.getElementById('deployBox').style.display = n===1 ? 'block' : 'none';
   document.getElementById('editBox').style.display = n===2 ? 'block' : 'none';
   document.getElementById('deleteBox').style.display = n===3 ? 'block' : 'none';
@@ -182,42 +159,10 @@ function copyAppName(){
   navigator.clipboard.writeText(app);
   alert('App Name Copied: ' + app + '\nSave it! You will need it to Edit Bot later.');
 }
-// --- SESSION ID - NUMBER TO PAIR CODE - SAME WEBSITE ---
-async function getPairCodeInline(){
-  let num=document.getElementById('sessionNumber').value.replace(/[^0-9]/g,'');
-  if(!num || num.length < 10) return alert('Please enter a valid WhatsApp Number! e.g: 923310256226');
-  let btn=document.getElementById('pairBtn');
-  btn.innerText='⏳ Getting Pair Code...'; btn.disabled=true;
-  document.getElementById('pairBox').style.display='block';
-  document.getElementById('pairCodeText').innerText='⏳...';
-  showMsg('⏳ Getting Pair Code for: ' + num + ' ... Please Wait...');
-  try{
-    let res=await fetch('/api/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number:num})});
-    let d=await res.json();
-    let code = d.code || d.pairCode || d.pair_code;
-    if(code){
-      currentPairCode = code;
-      document.getElementById('pairCodeText').innerText = code;
-      showMsg('✅ Pair Code Found!\nNumber: '+num+'\nCode: '+code+'\n\nNow enter this Code in WhatsApp > Linked Devices.');
-    } else {
-      document.getElementById('pairCodeText').innerText='❌ Failed';
-      showMsg('❌ Pair Code not found!\nError: '+(d.error||'Please Try Again'));
-    }
-  }catch(e){
-    document.getElementById('pairCodeText').innerText='❌ Error';
-    showMsg('❌ Server Error - Please try again');
-  }
-  btn.innerText='📱 GET PAIR CODE'; btn.disabled=false;
-}
-function copyPairCode(){
-  if(!currentPairCode) return alert('Please get Pair Code first!');
-  navigator.clipboard.writeText(currentPairCode);
-  alert('Pair Code Copied: ' + currentPairCode);
-}
 async function autoDeploy(){
   let s=document.getElementById('session').value.trim();
   let app=document.getElementById('appname').value.trim().toLowerCase();
-  if(!s) return alert('Please enter Session ID first! Go to Get Session ID tab.');
+  if(!s) return alert('Please enter Session ID first!');
   if(!app) return alert('Please enter App Name!');
   let btn=document.getElementById('deployBtn');
   btn.innerText='⏳ Deploying - Please Do Not Close This Page...';btn.disabled=true;
@@ -301,12 +246,16 @@ async function saveBot(){
 async function deleteBot(){
   let app=document.getElementById('deleteAppName').value.trim().toLowerCase();
   if(!app) return alert('Please enter App Name first!');
+
   let btn=document.getElementById('deleteBtn');
   btn.innerText='⏳ Checking Bot...'; btn.disabled=true;
   showMsg('⏳ Checking if Bot exists: ' + app + ' ... Please Wait...');
+
+  // STEP 1: PEHLE HEROKU PAR CHECK KARO - BOT HAI YA NAHI
   try{
     let checkRes = await fetch('/api/check?app=' + app);
     let checkData = await checkRes.json();
+
     if(!checkData.exists){
       showMsg('❌ Bot Not Found!<br>App: ' + app + '<br>Please check your App Name and try again.');
       btn.innerText='🗑️ DELETE MY BOT PERMANENTLY'; btn.disabled=false;
@@ -317,15 +266,20 @@ async function deleteBot(){
     btn.innerText='🗑️ DELETE MY BOT PERMANENTLY'; btn.disabled=false;
     return;
   }
+
+  // STEP 2: AGAR BOT HAI, TAB HI CONFIRM KARWAO
   showMsg('✅ Bot Found: ' + app + '<br>Please confirm to delete.');
   btn.innerText='🗑️ DELETE MY BOT PERMANENTLY'; btn.disabled=false;
+
   let confirm1 = confirm('Bot Found: "' + app + '"\nAre you sure you want to DELETE it permanently?');
   if(!confirm1) return;
+
   let typeName = prompt('To confirm, please type your App Name again:\n' + app);
   if(typeName !== app){
     alert('App Name did not match! Delete cancelled.');
     return;
   }
+
   // STEP 3: AB DELETE KARO
   btn.innerText='⏳ Deleting...'; btn.disabled=true;
   showMsg('⏳ Deleting Bot: ' + app + ' ... Please Wait...');
