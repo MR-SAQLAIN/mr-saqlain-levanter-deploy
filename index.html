@@ -57,7 +57,7 @@ small{color:#aaa}
 <div class="tabs">
 <div class="tab active" id="tab1" onclick="showTab(1)">🚀 New Deploy</div>
 <div class="tab" id="tab2" onclick="showTab(2)">✏️ Edit Bot</div>
-<div class="tab" id="tab3" onclick="showTab(3)">🗑️ Delete Bot</div>
+<div class="tab" id="tab3" onclick="showTab(3)">🗑️ Delete</div>
 </div>
 
 <div id="deployBox">
@@ -127,7 +127,7 @@ small{color:#aaa}
 <label>📛 App Name</label>
 <input id="deleteAppName" placeholder="Enter App Name to delete... e.g: saqlain-bot">
 <button class="deleteBtn" id="deleteBtn" onclick="deleteBot()">🗑️ DELETE MY BOT PERMANENTLY</button>
-<p style="color:#aaa;font-size:13px;text-align:center;margin-top:10px">Please check your App Name twice before deleting.</p>
+<p style="color:#aaa;font-size:13px;text-align:center;margin-top:10px">First we will check if your Bot exists on Heroku, then you will confirm to delete.</p>
 </div>
 
 <div class="progress" id="progressBar"><div id="progressFill"></div></div>
@@ -242,18 +242,45 @@ async function saveBot(){
     else{showMsg('❌ Error: '+d.error);btn.disabled=false;btn.innerText='💾 Save Again';}
   }catch(e){showMsg('❌ Server Error');btn.disabled=false;}
 }
-// --- DELETE FUNCTIONS - ENGLISH ---
+// --- DELETE FUNCTIONS - ENGLISH - CHECK FIRST, THEN CONFIRM ---
 async function deleteBot(){
   let app=document.getElementById('deleteAppName').value.trim().toLowerCase();
   if(!app) return alert('Please enter App Name first!');
-  let confirm1 = confirm('Are you sure you want to DELETE "' + app + '" permanently?');
+
+  let btn=document.getElementById('deleteBtn');
+  btn.innerText='⏳ Checking Bot...'; btn.disabled=true;
+  showMsg('⏳ Checking if Bot exists: ' + app + ' ... Please Wait...');
+
+  // STEP 1: PEHLE HEROKU PAR CHECK KARO - BOT HAI YA NAHI
+  try{
+    let checkRes = await fetch('/api/check?app=' + app);
+    let checkData = await checkRes.json();
+
+    if(!checkData.exists){
+      showMsg('❌ Bot Not Found!<br>App: ' + app + '<br>Please check your App Name and try again.');
+      btn.innerText='🗑️ DELETE MY BOT PERMANENTLY'; btn.disabled=false;
+      return;
+    }
+  }catch(e){
+    showMsg('❌ Server Error - Could not check Bot');
+    btn.innerText='🗑️ DELETE MY BOT PERMANENTLY'; btn.disabled=false;
+    return;
+  }
+
+  // STEP 2: AGAR BOT HAI, TAB HI CONFIRM KARWAO
+  showMsg('✅ Bot Found: ' + app + '<br>Please confirm to delete.');
+  btn.innerText='🗑️ DELETE MY BOT PERMANENTLY'; btn.disabled=false;
+
+  let confirm1 = confirm('Bot Found: "' + app + '"\nAre you sure you want to DELETE it permanently?');
   if(!confirm1) return;
+
   let typeName = prompt('To confirm, please type your App Name again:\n' + app);
   if(typeName !== app){
     alert('App Name did not match! Delete cancelled.');
     return;
   }
-  let btn=document.getElementById('deleteBtn');
+
+  // STEP 3: AB DELETE KARO
   btn.innerText='⏳ Deleting...'; btn.disabled=true;
   showMsg('⏳ Deleting Bot: ' + app + ' ... Please Wait...');
   try{
