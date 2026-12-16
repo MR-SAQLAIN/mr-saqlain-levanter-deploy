@@ -42,6 +42,11 @@ small{color:#aaa}
 .step.done{color:#ff1e3c}
 .step.active{color:#FFC107}
 .var-title{color:#ff1e3c;font-weight:bold;margin:18px 0 5px;border-bottom:1px solid #333;padding-bottom:5px}
+/* SESSION POPUP WINDOW - MR SAQLAIN */
+#sessionPopup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:9999;justify-content:center;align-items:center;padding:10px}
+#sessionPopup .popupBox{background:#fff;width:100%;max-width:520px;height:88%;border-radius:15px;overflow:hidden;position:relative}
+#sessionPopup .closeBtn{position:absolute;top:8px;right:10px;background:#ff0000;color:#fff;border:none;padding:7px 12px;border-radius:7px;cursor:pointer;z-index:10;width:auto;font-size:14px}
+#sessionPopup iframe{width:100%;height:100%;border:none}
 </style>
 </head>
 <body>
@@ -62,7 +67,7 @@ small{color:#aaa}
 
 <div id="deployBox">
 <h3>Step 1: Get Session ID</h3>
-<button class="yellow" onclick="window.open('https://levanter.site/session','_blank')">📱 Get Session ID</button>
+<button class="yellow" onclick="openSession()">📱 Get Session ID</button>
 <h3 style="margin-top:15px">Step 2: Fill Details</h3>
 <label>📱 Session ID</label>
 <input id="session" placeholder="Paste your Session ID here...">
@@ -137,10 +142,27 @@ small{color:#aaa}
 <p style="color:#fff;text-shadow:0 2px 8px #000">Made With ❤️ By <b style="color:#ff1e3c">MR SAQLAIN</b></p>
 <button class="whatsapp" style="max-width:520px" onclick="window.open('https://wa.me/message/TCBNO5HNJESKB1','_blank')">💬 Contact Owner - MR SAQLAIN</button>
 </div>
+
+<!-- SESSION POPUP WINDOW -->
+<div id="sessionPopup">
+  <div class="popupBox">
+    <button class="closeBtn" onclick="closeSession()">X CLOSE</button>
+    <iframe id="sessionFrame" src=""></iframe>
+  </div>
+</div>
+
 <script>
 const ALL_VARS = ["SESSION_ID","PREFIX","SUDO","STICKER_PACKNAME","HEROKU_APP_NAME","HEROKU_API_KEY","WARN_LIMIT","FORCE_LOGOUT","ANTILINK_MSG","ANTISPAM_MSG","ANTIWORDS_MSG","ANTIWORDS","BOT_LANG","REJECT_CALL","AUTO_STATUS_VIEW","SEND_READ","DISABLE_START_MESSAGE","ALWAYS_ONLINE"];
 const DEFAULTS = { PREFIX:".", SUDO:"923310256226", STICKER_PACKNAME:"ᬊ͜͡ 𝛭𝑅 𝑆𝛥𝑄𝐿𝛥𝛪𝛮ꫂ⃟🥂🖤", WARN_LIMIT:"3", BOT_LANG:"en", ANTILINK_MSG:"_Antilink Detected &mention kicked_", ANTISPAM_MSG:"_Antispam Detected &mention kicked_", ANTIWORDS_MSG:"_Antiword Detected &mention kicked_", ANTIWORDS:"word1,word2,word3", ALWAYS_ONLINE:"false", FORCE_LOGOUT:"false", REJECT_CALL:"false", AUTO_STATUS_VIEW:"false", SEND_READ:"false", DISABLE_START_MESSAGE:"false" };
 let currentApp='', currentSetupId='', startTime=0;
+function openSession(){
+  document.getElementById('sessionFrame').src = 'https://levanter.site/session';
+  document.getElementById('sessionPopup').style.display = 'flex';
+}
+function closeSession(){
+  document.getElementById('sessionPopup').style.display = 'none';
+  document.getElementById('sessionFrame').src = '';
+}
 function showTab(n){
   document.getElementById('tab1').classList.toggle('active', n===1);
   document.getElementById('tab2').classList.toggle('active', n===2);
@@ -242,20 +264,15 @@ async function saveBot(){
     else{showMsg('❌ Error: '+d.error);btn.disabled=false;btn.innerText='💾 Save Again';}
   }catch(e){showMsg('❌ Server Error');btn.disabled=false;}
 }
-// --- DELETE FUNCTIONS - ENGLISH - CHECK FIRST, THEN CONFIRM ---
 async function deleteBot(){
   let app=document.getElementById('deleteAppName').value.trim().toLowerCase();
   if(!app) return alert('Please enter App Name first!');
-
   let btn=document.getElementById('deleteBtn');
   btn.innerText='⏳ Checking Bot...'; btn.disabled=true;
   showMsg('⏳ Checking if Bot exists: ' + app + ' ... Please Wait...');
-
-  // STEP 1: PEHLE HEROKU PAR CHECK KARO - BOT HAI YA NAHI
   try{
     let checkRes = await fetch('/api/check?app=' + app);
     let checkData = await checkRes.json();
-
     if(!checkData.exists){
       showMsg('❌ Bot Not Found!<br>App: ' + app + '<br>Please check your App Name and try again.');
       btn.innerText='🗑️ DELETE MY BOT PERMANENTLY'; btn.disabled=false;
@@ -266,21 +283,15 @@ async function deleteBot(){
     btn.innerText='🗑️ DELETE MY BOT PERMANENTLY'; btn.disabled=false;
     return;
   }
-
-  // STEP 2: AGAR BOT HAI, TAB HI CONFIRM KARWAO
   showMsg('✅ Bot Found: ' + app + '<br>Please confirm to delete.');
   btn.innerText='🗑️ DELETE MY BOT PERMANENTLY'; btn.disabled=false;
-
   let confirm1 = confirm('Bot Found: "' + app + '"\nAre you sure you want to DELETE it permanently?');
   if(!confirm1) return;
-
   let typeName = prompt('To confirm, please type your App Name again:\n' + app);
   if(typeName !== app){
     alert('App Name did not match! Delete cancelled.');
     return;
   }
-
-  // STEP 3: AB DELETE KARO
   btn.innerText='⏳ Deleting...'; btn.disabled=true;
   showMsg('⏳ Deleting Bot: ' + app + ' ... Please Wait...');
   try{
