@@ -16,6 +16,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:
 h1{font-size:30px;line-height:1.4;font-weight:900;color:#fff;text-shadow:0 0 20px rgba(255,30,60,0.7), 0 2px 10px #000}
 h1 span{color:#ff1e3c}
 .owner{max-width:520px;margin:0 auto;background:rgba(5,0,0,0.85);border:1px solid #ff1e3c55;border-radius:20px;padding:20px;text-align:center;box-shadow:0 0 20px rgba(255,30,60,0.25)}
+.pairBox{max-width:520px;margin:20px auto;background:rgba(0,40,20,0.9);border:1px solid #00C853;border-radius:20px;padding:20px;text-align:center;box-shadow:0 0 20px rgba(0,200,83,0.35)}
 .tabs{display:flex;gap:8px;margin-bottom:15px}
 .tab{flex:1;padding:12px 5px;border-radius:12px;cursor:pointer;text-align:center;background:#1a0a0a;font-weight:bold;border:1px solid #333;color:#fff;font-size:14px}
 .tab.active{background:#ff1e3c;color:#fff}
@@ -28,7 +29,7 @@ button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;c
 .orange{background:#ff1e3c;color:#fff}
 .dark{background:#222;color:#fff;border:1px solid #444}
 .blue{background:#222;color:#fff;border:1px solid #555}
-.pairBtn{background:#00C853;color:#fff;border:1px solid #00E676}
+.pairBtn{background:#00C853;color:#fff;border:1px solid #00E676;font-size:18px;padding:16px}
 .whatsapp{background:#25D366;color:#fff}
 .deleteBtn{background:#ff0000;color:#fff;border:1px solid #ff5555}
 .deleteBtn:hover{background:#cc0000}
@@ -112,6 +113,14 @@ setInterval(function(){
 <p style="color:#FFC107;font-weight:bold">⭐ Best Support - Fast Reply - Trusted Person ⭐</p>
 <button class="whatsapp" onclick="window.open('https://wa.me/message/TCBNO5HNJESKB1','_blank')">💬 Chat With Owner On WhatsApp</button>
 </div>
+
+<!-- PAIR BOT - ALAG BOX - DEPLOY SE BAHIR -->
+<div class="pairBox">
+<h2 style="color:#00E676">🔗 PAIR BOT</h2>
+<p style="color:#ddd;margin:10px 0;font-size:14px;line-height:1.6">Pair your WhatsApp number and get Session ID.<br>Website yahin Popup Window me khulegi.</p>
+<button class="pairBtn" onclick="openPair()">🔗 PAIR BOT</button>
+</div>
+
 <div class="box">
 <div class="tabs">
 <div class="tab active" id="tab1" onclick="showTab(1)">🚀 Deploy Bot</div>
@@ -120,9 +129,7 @@ setInterval(function(){
 </div>
 
 <div id="deployBox">
-<h3>Step 1: Get Session ID</h3>
-<button class="pairBtn" onclick="openPair()">🔗 PAIR BOT</button>
-<h3 style="margin-top:15px">Step 2: Fill Details</h3>
+<h3>Step 1: Fill Details</h3>
 <label>📱 Session ID</label>
 <input id="session" placeholder="Paste your Session ID here...">
 <label>📛 App Name</label>
@@ -197,7 +204,7 @@ setInterval(function(){
 <button class="whatsapp" style="max-width:520px" onclick="window.open('https://wa.me/message/TCBNO5HNJESKB1','_blank')">💬 Contact Owner - MR SAQLAIN</button>
 </div>
 
-<!-- PAIR BOT POPUP WINDOW -->
+<!-- PAIR BOT POPUP WINDOW - HAMESHA YAHIN RAHEGI -->
 <div id="sessionPopup">
   <div class="popupBox">
     <button class="closeBtn" onclick="closeSession()">X CLOSE</button>
