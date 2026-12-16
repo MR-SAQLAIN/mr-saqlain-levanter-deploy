@@ -31,7 +31,7 @@ export default async function handler(req, res) {
       return res.status(500).json({ success: false, error: 'Heroku API Key not set in Vercel Env' });
     }
 
-    // 1. Delete App from Heroku
+    // Delete App from Heroku
     const deleteRes = await fetch(`https://api.heroku.com/apps/${app}`, {
       method: 'DELETE',
       headers: {
@@ -41,7 +41,7 @@ export default async function handler(req, res) {
       }
     });
 
-    // Heroku returns 200 on success, 404 if app not found
+    // Heroku returns 404 if app not found
     if (deleteRes.status === 404) {
       return res.status(404).json({ success: false, error: 'Bot Not Found! Please check your App Name.' });
     }
