@@ -694,8 +694,7 @@ function copyAppName(){
 async function autoDeploy(){
   let s=document.getElementById('session').value.trim();
   let app=document.getElementById('appname').value.trim().toLowerCase();
-  let sudoEl=document.getElementById('sudo');
-  let sudo=sudoEl ? sudoEl.value.trim().replace(/[^0-9]/g,'') : '';
+  let sudo=document.getElementById('FINAL_SUDO').value.trim().replace(/[^0-9]/g,'');
   if(!s) return alert('Please enter Session ID first!');
   if(!app) return alert('Please enter App Name!');
   if(!sudo) return alert('Please Enter Your SUDO / Owner Number!');
@@ -730,7 +729,6 @@ async function autoDeploy(){
     btn.innerText='🚀 Try Again';
   }
 }
-
 async function checkLiveStatus(){
   let elapsed = Math.floor((Date.now() - startTime) / 1000);
   let mins = Math.floor(elapsed/60), secs = elapsed%60;
