@@ -109,13 +109,13 @@ input,select,textarea{
   letter-spacing:.08em;color:#fff;text-shadow:0 0 16px rgba(255,30,60,.35);
 }
 .brand-name span{
-  display:block;font-family:var(--mono);font-weight:700;font-size:15px;
+  display:block;font-family:var(--mono);font-weight:700;font-size:11px;
   color:var(--lime);letter-spacing:.12em;
 }
 .status-pill{
   display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;
   background:rgba(255,30,60,.12);border:1px solid var(--line-crimson);
-  font-family:var(--mono);font-weight:700;font-size:11px;color:#ffb0bc;letter-spacing:.1em;
+  font-family:var(--mono);font-weight:700;font-size:13px;color:#ffb0bc;letter-spacing:.1em;
   box-shadow:0 0 20px -8px rgba(255,30,60,.6);
 }
 .status-dot{
@@ -141,7 +141,11 @@ input,select,textarea{
   overflow:hidden;
 }
 .hero-main::before{
-  content:'VIP';position:absolute;right:-16px;bottom:-34px;
+  content:'VIP';
+position:absolute;
+right:50%;
+bottom:50%;
+transform:translate(50%,50%);
   font-family:var(--heading);font-weight:900;font-size:140px;
   color:rgba(255,255,255,.035);pointer-events:none;
   text-transform:uppercase;font-variant-caps:normal;
@@ -153,7 +157,7 @@ input,select,textarea{
 .kicker{
   display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:10px;margin-bottom:14px;
   background:var(--lime-soft);border:1px solid var(--line-lime);
-  color:var(--lime);font-family:var(--mono);font-weight:700;font-size:10px;letter-spacing:.12em;
+  color:var(--lime);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.12em;
   box-shadow:0 0 18px -8px rgba(215,255,63,.6);
 }
 .hero h1{
@@ -502,7 +506,10 @@ setInterval(function(){
   <div class="feature-item"><strong>01</strong><div><b>PAIR</b><span>LINK WHATSAPP SESSION</span></div></div>
   <div class="feature-item"><strong>02</strong><div><b>DEPLOY</b><span>LAUNCH LEVANTER BOT</span></div></div>
   <div class="feature-item"><strong>03</strong><div><b>CONTROL</b><span>EDIT SETTINGS & VARS</span></div></div>
+  <div class="feature-item"><strong>04</strong><div><b>DELETE</b><span>PERMANENTLY DELETE BOT</span></div></div>
 </div>
+
+
 
 <main class="box">
   <div class="box-inner">
@@ -552,14 +559,14 @@ setInterval(function(){
 
       <div class="envbox" id="envBox">
         <p class="var-title">🔑 MAIN SETTINGS</p>
-        <label>📱 SESSION ID *</label>
+        <label>📱 SESSION ID </label>
         <input id="e_SESSION_ID" placeholder="Session ID...">
         <label>⌨️ PREFIX</label>
         <input id="e_PREFIX" placeholder=".">
         <label>👑 SUDO / OWNER NUMBER</label>
         <input id="e_SUDO" placeholder="923310256226">
         <label>🏷️ STICKER PACKNAME</label>
-        <input id="e_STICKER_PACKNAME" placeholder="MR SAQLAIN">
+        <input id="e_STICKER_PACKNAME" placeholder="‎ᬊ͜͡ 𝛭𝑅 𝑆𝛥𝑄𝐿𝛥𝛪𝛮ꫂ⃟🥂🖤">
         <label>📛 HEROKU APP NAME (AUTO)</label>
         <input id="e_HEROKU_APP_NAME" readonly>
         <label>🔑 HEROKU API KEY (AUTO)</label>
