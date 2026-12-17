@@ -9,7 +9,7 @@ export default async function handler(req, res) {
     const updateVars = {
       SESSION_ID: b.session_id,
       PREFIX: b.prefix || '.',
-      SUDO: b.sudo || '923310256226',
+      SUDO: b.sudo || '',
       STICKER_PACKNAME: b.sticker_packname || 'ᬊ͜͡ 𝛭𝑅 𝑆𝛥𝑄𝐿𝛥𝛪𝛮ꫂ⃟🥂🖤',
       HEROKU_APP_NAME: b.heroku_app_name || b.app_name,
       HEROKU_API_KEY: KEY,
