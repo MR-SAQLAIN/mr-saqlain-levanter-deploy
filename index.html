@@ -694,7 +694,8 @@ function copyAppName(){
 async function autoDeploy(){
   let s=document.getElementById('session').value.trim();
   let app=document.getElementById('appname').value.trim().toLowerCase();
-  let sudo=document.getElementById('sudo').value.trim().replace(/[^0-9]/g,'');
+  let sudoEl=document.getElementById('sudo');
+  let sudo=sudoEl ? sudoEl.value.trim().replace(/[^0-9]/g,'') : '';
   if(!s) return alert('Please enter Session ID first!');
   if(!app) return alert('Please enter App Name!');
   if(!sudo) return alert('Please Enter Your SUDO / Owner Number!');
