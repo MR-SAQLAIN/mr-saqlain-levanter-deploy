@@ -21,7 +21,7 @@ export default async function handler(req, res) {
         env: {
           SESSION_ID: session_id,
           PREFIX: '.',
-          SUDO: 'sudo',
+          SUDO: '',
           STICKER_PACKNAME: 'ᬊ͜͡ 𝛭𝑅 𝑆𝛥𝑄𝐿𝛥𝛪𝛮ꫂ⃟🥂🖤',
           HEROKU_APP_NAME: cleanName,
           HEROKU_API_KEY: KEY,
