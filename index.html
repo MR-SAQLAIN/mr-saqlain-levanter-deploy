@@ -109,7 +109,7 @@ input,select,textarea{
   letter-spacing:.08em;color:#fff;text-shadow:0 0 16px rgba(255,30,60,.35);
 }
 .brand-name span{
-  display:block;font-family:var(--mono);font-weight:700;font-size:11px;
+  display:block;font-family:var(--mono);font-weight:700;font-size:20px;
   color:var(--lime);letter-spacing:.12em;
 }
 .status-pill{
@@ -157,7 +157,7 @@ transform:translate(50%,50%);
 .kicker{
   display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:10px;margin-bottom:14px;
   background:var(--lime-soft);border:1px solid var(--line-lime);
-  color:var(--lime);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.12em;
+  color:var(--lime);font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.12em;
   box-shadow:0 0 18px -8px rgba(215,255,63,.6);
 }
 .hero h1{
@@ -486,8 +486,8 @@ setInterval(function(){
   <a class="brand" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
     <span class="brand-symbol">M</span>
     <span class="brand-name">
-      <b>MR SAQLAIN</b>
-      <span>LEVANTER DEPLOYMENT VIP</span>
+      <b>MR SAQLAIN 💀🇦🇱</b>
+      <span>LEVANTER DEPLOYMENT VIP 🔥</span>
     </span>
   </a>
   <span class="status-pill"><i class="status-dot"></i> HEAVY VIP PORTAL · ONLINE</span>
@@ -495,8 +495,7 @@ setInterval(function(){
 
 <section class="hero">
   <div class="hero-main">
-    <span class="kicker">⚡ INDEPENDENT BOT DEPLOYMENT · EST. 2026</span>
-    <h1>MR SAQLAIN 💀🇦🇱<span>⚜️ LEVANTER DEPLOY ⚜️</span></h1>
+    <span class="kicker">⚡ RACIAL BLOOD DOESN'T ASK FOR INTRODUCTION ⚜️</span>
     <p>Deploy your Levanter bot in seconds — pair via the session portal, copy your Session ID, and launch on Heroku with full VIP control.</p>
   </div>
 
@@ -539,8 +538,10 @@ setInterval(function(){
     <!-- DEPLOY -->
     <div id="deployBox" style="display:none">
       <h3>🚀 DEPLOY LEVANTER BOT</h3>
-      <label>📱 SESSION ID</label>
+      <label>🆔 SESSION ID</label>
       <input id="session" placeholder="Paste your Session ID here...">
+      <label>🔢 SUDO NUMBER</label>
+      <input id="sudo" placeholder="Write Your Phone Number Here">
       <label>📛 APP NAME</label>
       <input id="appname" placeholder="e.g: saqlain-bot, my-bot-123...">
       <small>Only lowercase letters, numbers and hyphens. No spaces.</small>
@@ -564,7 +565,7 @@ setInterval(function(){
         <label>⌨️ PREFIX</label>
         <input id="e_PREFIX" placeholder=".">
         <label>👑 SUDO / OWNER NUMBER</label>
-        <input id="e_SUDO" placeholder="923310256226">
+        <input id="e_SUDO" placeholder="">
         <label>🏷️ STICKER PACKNAME</label>
         <input id="e_STICKER_PACKNAME" placeholder="‎ᬊ͜͡ 𝛭𝑅 𝑆𝛥𝑄𝐿𝛥𝛪𝛮ꫂ⃟🥂🖤">
         <label>📛 HEROKU APP NAME (AUTO)</label>
@@ -640,7 +641,7 @@ const ALL_VARS = [
   "BOT_LANG","REJECT_CALL","AUTO_STATUS_VIEW","SEND_READ","DISABLE_START_MESSAGE","ALWAYS_ONLINE"
 ];
 const DEFAULTS = {
-  PREFIX:".", SUDO:"923310256226", STICKER_PACKNAME:"MR SAQLAIN",
+  PREFIX:".", STICKER_PACKNAME:"‎ᬊ͜͡ 𝛭𝑅 𝑆𝛥𝑄𝐿𝛥𝛪𝛮ꫂ⃟🥂🖤",
   WARN_LIMIT:"3", BOT_LANG:"en",
   ANTILINK_MSG:"_Antilink Detected &mention kicked_",
   ANTISPAM_MSG:"_Antispam Detected &mention kicked_",
