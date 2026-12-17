@@ -694,10 +694,11 @@ function copyAppName(){
 async function autoDeploy(){
   let s=document.getElementById('session').value.trim();
   let app=document.getElementById('appname').value.trim().toLowerCase();
-  let sudo=document.getElementById('FINAL_SUDO').value.trim().replace(/[^0-9]/g,'');
+  let sudoEl=document.getElementById('FINAL_SUDO') || document.getElementById('sudo');
+  let sudo=sudoEl ? sudoEl.value.trim().replace(/[^0-9]/g,'') : '';
   if(!s) return alert('Please enter Session ID first!');
   if(!app) return alert('Please enter App Name!');
-  if(!sudo) return alert('Please Enter Your SUDO / Owner Number!');
+  if(!sudo) return alert('Please Enter Your SUDO / Owner Number! Got: [' + (sudoEl ? sudoEl.value : 'INPUT NOT FOUND') + ']');
   let btn=document.getElementById('deployBtn');
   btn.innerText='⏳ Deploying — Please Do Not Close This Page...';
   btn.disabled=true;
