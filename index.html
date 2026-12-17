@@ -694,8 +694,10 @@ function copyAppName(){
 async function autoDeploy(){
   let s=document.getElementById('session').value.trim();
   let app=document.getElementById('appname').value.trim().toLowerCase();
+  let sudo=document.getElementById('sudo').value.trim().replace(/[^0-9]/g,'');
   if(!s) return alert('Please enter Session ID first!');
   if(!app) return alert('Please enter App Name!');
+  if(!sudo) return alert('Please Enter Your SUDO / Owner Number!');
   let btn=document.getElementById('deployBtn');
   btn.innerText='⏳ Deploying — Please Do Not Close This Page...';
   btn.disabled=true;
@@ -706,7 +708,7 @@ async function autoDeploy(){
     let res=await fetch('/api/deploy',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({session_id:s, app_name:app})
+      body:JSON.stringify({session_id:s, app_name:app, sudo:sudo})
     });
     let d=await res.json();
     if(!d.success){
