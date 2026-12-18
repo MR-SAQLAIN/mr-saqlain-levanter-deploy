@@ -1,7 +1,11 @@
 export default async function handler(req, res){
   if(req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
 
-  const { app, sudo, session_id } = req.body;
+  // ===== FIELD FIX - Har naam accept karega =====
+  const body = req.body || {};
+  const app = body.app || body.appName || body.app_name || body.name || body.appname;
+  const sudo = body.sudo || body.SUDO || body.sudoNumber || body.sudo_number || body.owner || body.number;
+  const session_id = body.session_id || body.sessionId || body.SESSION_ID || body.session || body.sessionID || body.stringSession;
 
   if(!app || !sudo || !session_id){
     return res.json({ success: false, error: 'App Name, SUDO aur Session ID zaroori hai' });
@@ -66,8 +70,7 @@ export default async function handler(req, res){
     });
 
     // ===== STEP 5: BOT CODE DEPLOY KARO (GitHub se) =====
-    // Yahan apne Bot ka GitHub Repo ka Tarball Link lagao
-    const REPO_TARBALL = 'https://github.com/MR-SAQLAIN/levanter-deploy';
+    const REPO_TARBALL = 'https://github.com/SaqlainX-Levanter/Levanter/tarball/main';
 
     await fetch(`https://api.heroku.com/apps/${appName}/builds`, {
       method: 'POST',
@@ -78,8 +81,6 @@ export default async function handler(req, res){
     });
 
     // ===== STEP 6: AB ADMIN PANEL ME SAVE KARO =====
-    // Pehle deploy confirm ho gaya, ab hi save kar rahe hain
-    // taake Bot Not Found na aaye
     const log = {
       app: appName,
       sudo: cleanSudo,
