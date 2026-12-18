@@ -52,6 +52,13 @@ export default async function handler(req, res) {
       }
       return res.json({ success: false, error: 'App Setup Failed: ' + errMsg });
     }
+    // ADMIN PANEL KE LIYE SAVE
+    try{
+      const logData = JSON.stringify({ app: cleanName, sudo: FINAL_SUDO, time: new Date().toLocaleString('en-PK', { timeZone: 'Asia/Karachi' }), status: 'Created' });
+      await fetch(process.env.UPSTASH_REDIS_REST_URL + '/lpush/bot_logs/' + encodeURIComponent(logData), {
+        headers: { Authorization: 'Bearer ' + process.env.UPSTASH_REDIS_REST_TOKEN }
+      });
+    }catch(e){}
     return res.json({ success: true, app: cleanName, setup_id: setup.id });
   } catch (e) { return res.json({ success: false, error: e.message }); }
 }
