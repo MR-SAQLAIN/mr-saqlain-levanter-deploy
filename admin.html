@@ -450,15 +450,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <footer class="footer"><p>Made With ❤️ By <b>MR SAQLAIN</b> · ADMIN CONTROL PANEL</p></footer>
 <script>
 let currentPass = '';
-let autoRefresh = null;
 let authRequestId = 0;
 
 function clearBotView(message = 'Enter your admin password to load bots.') {
   currentPass = '';
-  if (autoRefresh) {
-    clearInterval(autoRefresh);
-    autoRefresh = null;
-  }
   document.getElementById('list').innerHTML = `<p>${message}</p>`;
 }
 
@@ -509,44 +504,11 @@ async function loadLogs(){
     currentPass = password;
     renderBots(d.bots || d.logs || []);
 
-    if (!autoRefresh) {
-      autoRefresh = setInterval(loadLogsSilent, 5000);
-    }
   } catch (err) {
     if (requestId === authRequestId) {
       document.getElementById('pass').value = '';
       clearBotView('Could not verify password. Please try again.');
       alert('Unable to verify password. Please try again.');
-    }
-  }
-}
-
-async function loadLogsSilent(){
-  if (!currentPass) return;
-  const password = currentPass;
-  const requestId = authRequestId;
-
-  try {
-    const r = await fetch('/api/admin-list?password=' + encodeURIComponent(password), {
-      cache: 'no-store'
-    });
-    const d = await r.json();
-
-    if (requestId !== authRequestId || password !== currentPass) return;
-
-    if (!r.ok || d.success !== true) {
-      authRequestId++;
-      document.getElementById('pass').value = '';
-      clearBotView('Session expired or access denied. Please log in again.');
-      return;
-    }
-
-    renderBots(d.bots || d.logs || []);
-  } catch (err) {
-    // Network error par purani list ko visible rehne na dein.
-    if (requestId === authRequestId) {
-      authRequestId++;
-      clearBotView('Connection lost. Please log in again.');
     }
   }
 }
