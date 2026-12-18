@@ -29,12 +29,10 @@ export default async function handler(req, res){
     // ===== DELETE BOT =====
     if(action === 'delete'){
       try{
-        // 1. Heroku se delete
         await fetch(`https://api.heroku.com/apps/${app}`, {
           method: 'DELETE',
           headers: { 'Authorization': `Bearer ${HEROKU_KEY}`, 'Accept': 'application/vnd.heroku+json; version=3' }
         });
-        // 2. Admin Panel ke Logs se bhi delete - YEHI MAIN FIX HAI
         let logs = await getLogs();
         logs = logs.filter(l => l.app !== app);
         await saveLogs(logs);
@@ -46,7 +44,17 @@ export default async function handler(req, res){
     if(action === 'edit'){
       try{
         let config = {};
-        if(newSudo) config.SUDO = String(newSudo).replace(/[^0-9]/g, '');
+        if(newSudo) {
+          // ✅ FIX - comma والا SUDO اب صحیح رہے گا
+          // 1. پہلے comma سے توڑو
+          // 2. ہر نمبر کو صاف کرو
+          // 3. پھر comma سے ہی جوڑو
+          config.SUDO = String(newSudo)
+            .split(',')
+            .map(n => n.trim().replace(/[^0-9]/g, ''))
+            .filter(n => n !== '')
+            .join(',');
+        }
         if(newSession) config.SESSION_ID = newSession;
         const hr = await fetch(`https://api.heroku.com/apps/${app}/config-vars`, {
           method: 'PATCH',
