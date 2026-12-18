@@ -1,468 +1,68 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#050507"><title>MR SAQLAIN · ADMIN PANEL</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Orbitron:wght@800;900&family=Syne:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<html><head><title>Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{
-  --bg:#050507;
-  --panel:rgba(13,13,18,.92);
-  --crimson:#ff1e3c;
-  --crimson-bright:#ff4d68;
-  --lime:#d7ff3f;
-  --lime-soft:rgba(215,255,63,.12);
-  --crimson-soft:rgba(255,30,60,.16);
-  --gold:#f7d774;
-  --line:rgba(255,255,255,.08);
-  --line-crimson:rgba(255,30,60,.42);
-  --line-lime:rgba(215,255,63,.35);
-  --text:#f7f5ef;
-  --mute:#9a9fa6;
-  --mono:'JetBrains Mono','Courier New',monospace;
-  --display:'Syne','Arial Black',sans-serif;
-  --tech:'Chakra Petch','Arial Black',sans-serif;
-  --heading:'Orbitron','Arial Black',sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1);
-  --spring:cubic-bezier(.34,1.56,.64,1);
-}
-
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scrollbar-width:none}
-html::-webkit-scrollbar{display:none}
-
-body{
-  font-family:var(--tech);
-  font-weight:700;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-  padding:24px clamp(14px,4vw,64px) 44px;
-  overflow-x:hidden;
-  position:relative;
-  /* Uniform Small Caps on all phones using native CSS */
-  text-transform:lowercase;
-  font-variant-caps:small-caps;
-  letter-spacing:.05em;
-}
-
-/* Keep inputs/selects normal case for typing */
-input,select,textarea{
-  text-transform:none;
-  font-variant-caps:normal;
-  letter-spacing:0;
-}
-
-/* BACKGROUND */
-.bg-layer{
-  position:fixed;inset:0;z-index:-4;pointer-events:none;
-  background:
-    radial-gradient(circle at 82% 0%,rgba(255,30,60,.22),transparent 42%),
-    radial-gradient(circle at 12% 88%,rgba(215,255,63,.12),transparent 40%),
-    radial-gradient(circle at 50% 50%,rgba(255,180,50,.05),transparent 60%),
-    linear-gradient(180deg,#08070a 0%,#040406 55%,#0b090c 100%);
-}
-.bg-grid{
-  position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:.08;
-  background-image:
-    linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);
-  background-size:44px 44px;
-  mask-image:radial-gradient(circle at 50% 20%,#000 20%,transparent 80%);
-  -webkit-mask-image:radial-gradient(circle at 50% 20%,#000 20%,transparent 80%);
-}
-.bg-grain{
-  position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.04;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-#vipCanvas{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
-
-/* TOPBAR */
-.topbar{
-  max-width:1160px;margin:0 auto 26px;padding-bottom:16px;
-  border-bottom:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  opacity:0;transform:translateY(-14px);animation:fadeDown .8s var(--ease) .05s forwards;
-}
-@keyframes fadeDown{to{opacity:1;transform:none}}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.brand-symbol{
-  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
-  font-family:var(--heading);font-weight:900;font-size:22px;
-  color:#060608;text-transform:uppercase;font-variant-caps:normal;
-  background:linear-gradient(135deg,#d7ff3f,#ff1e3c);
-  box-shadow:0 0 26px rgba(255,30,60,.55),inset 0 1px 0 rgba(255,255,255,.55);
-  position:relative;overflow:hidden;
-}
-.brand-symbol::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);
-  transform:translateX(-130%);animation:shine 3.6s infinite;
-}
-@keyframes shine{to{transform:translateX(130%)}}
-.brand-name b{
-  display:block;font-family:var(--heading);font-weight:900;font-size:17px;
-  letter-spacing:.08em;color:#fff;text-shadow:0 0 16px rgba(255,30,60,.35);
-}
-.brand-name span{
-  display:block;font-family:var(--mono);font-weight:700;font-size:20px;
-  color:var(--lime);letter-spacing:.12em;
-}
-.status-pill{
-  display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;
-  background:rgba(255,30,60,.12);border:1px solid var(--line-crimson);
-  font-family:var(--mono);font-weight:700;font-size:13px;color:#ffb0bc;letter-spacing:.1em;
-  box-shadow:0 0 20px -8px rgba(255,30,60,.6);
-}
-.status-dot{
-  width:8px;height:8px;border-radius:50%;background:var(--lime);
-  box-shadow:0 0 12px var(--lime);animation:blink 1.6s infinite;
-}
-@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.75)}}
-
-/* HERO */
-.hero{
-  max-width:1160px;margin:0 auto 24px;display:grid;grid-template-columns:1.35fr .95fr;gap:18px;
-  opacity:0;transform:translateY(18px);animation:fadeUp .85s var(--ease) .15s forwards;
-}
-@keyframes fadeUp{to{opacity:1;transform:none}}
-.hero-main{
-  position:relative;padding:30px 26px;border-radius:24px;
-  background:
-    radial-gradient(circle at 90% 10%,rgba(255,30,60,.22),transparent 45%),
-    radial-gradient(circle at 10% 90%,rgba(215,255,63,.12),transparent 45%),
-    linear-gradient(135deg,rgba(20,12,16,.96),rgba(9,9,13,.96));
-  border:1px solid var(--line-crimson);
-  box-shadow:0 28px 70px -30px rgba(255,30,60,.6),inset 0 0 0 1px rgba(255,255,255,.03);
-  overflow:hidden;
-}
-.hero-main::before{
-  content:'VIP';
-position:absolute;
-right:50%;
-bottom:50%;
-transform:translate(50%,50%);
-  font-family:var(--heading);font-weight:900;font-size:140px;
-  color:rgba(255,255,255,.035);pointer-events:none;
-  text-transform:uppercase;font-variant-caps:normal;
-}
-.hero-main::after{
-  content:'';position:absolute;top:0;left:26px;right:26px;height:2px;
-  background:linear-gradient(90deg,transparent,var(--crimson),var(--lime),transparent);
-}
-.kicker{
-  display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:10px;margin-bottom:14px;
-  background:var(--lime-soft);border:1px solid var(--line-lime);
-  color:var(--lime);font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.12em;
-  box-shadow:0 0 18px -8px rgba(215,255,63,.6);
-}
-.hero h1{
-  margin:0 0 12px;font-family:var(--heading);font-weight:900;
-  font-size:clamp(25px,4.8vw,46px);line-height:1.1;
-  letter-spacing:.04em;color:#fff;
-  text-shadow:0 0 30px rgba(255,30,60,.45),0 3px 0 rgba(0,0,0,.6);
-}
-.hero h1 span{
-  display:block;color:var(--lime);font-size:.74em;margin-top:8px;letter-spacing:.06em;
-  text-shadow:0 0 24px rgba(215,255,63,.5);
-}
-.hero-main p{color:#d6d9dc;font-size:13.5px;line-height:1.7;max-width:600px;font-weight:700}
-
-/* OWNER CARD */
-.owner-card{
-  padding:24px;border-radius:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
-  background:
-    radial-gradient(circle at 50% 0%,rgba(215,255,63,.14),transparent 55%),
-    linear-gradient(160deg,rgba(16,16,22,.96),rgba(8,8,12,.96));
-  border:1px solid var(--line-lime);
-  box-shadow:0 28px 60px -34px rgba(215,255,63,.45);
-  position:relative;overflow:hidden;
-}
-.owner-card::before{
-  content:'';position:absolute;top:0;left:24px;right:24px;height:1px;
-  background:linear-gradient(90deg,transparent,var(--lime),transparent);
-}
-.owner-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--mono);font-weight:700;font-size:15px;color:var(--lime);letter-spacing:.12em;
-}
-/* FIXED CIRCLED HEADING */
-.owner-card h2{
-  font-family:var(--heading);font-weight:900;
-  font-size:clamp(15px,2.3vw,19px);
-  line-height:1.35;
-  color:var(--gold);
-  margin-top:8px;
-  text-shadow:0 0 18px rgba(247,215,116,.35);
-  background:linear-gradient(90deg,#fff,#f7d774 45%,#d7ff3f 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.owner-card p{color:var(--mute);font-size:12.5px;line-height:1.65;font-weight:700}
-.owner-stars{
-  color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.06em;
-  text-shadow:0 0 14px rgba(247,215,116,.45);
-}
-
-/* FEATURE STRIP */
-.feature-strip{
-  max-width:1160px;margin:0 auto 26px;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
-  opacity:0;transform:translateY(16px);animation:fadeUp .85s var(--ease) .25s forwards;
-}
-.feature-item{
-  padding:15px 16px;border-radius:16px;
-  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(12,12,17,.92));
-  border:1px solid var(--line);
-  display:flex;align-items:center;gap:12px;
-  transition:transform .3s var(--spring),border-color .25s,box-shadow .3s;
-  position:relative;overflow:hidden;
-}
-.feature-item:hover{
-  transform:translateY(-4px);
-  border-color:var(--line-crimson);
-  box-shadow:0 18px 36px -22px rgba(255,30,60,.7);
-}
-.feature-item strong{
-  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
-  background:var(--crimson-soft);border:1px solid var(--line-crimson);
-  color:var(--crimson-bright);font-family:var(--mono);font-weight:700;font-size:12px;
-  box-shadow:0 0 16px -6px rgba(255,30,60,.65);
-  font-variant-caps:normal;text-transform:none;
-}
-.feature-item b{display:block;font-family:var(--tech);font-weight:700;font-size:18px;letter-spacing:.06em;color:#fff}
-.feature-item span{display:block;font-family:var(--mono);font-weight:700;font-size:15px;color:var(--mute);letter-spacing:.06em}
-
-/* MAIN CONSOLE */
-.box{
-  max-width:1160px;margin:0 auto;padding:2px;border-radius:28px;
-  background:conic-gradient(from var(--angle,0deg),rgba(255,30,60,.85),rgba(255,255,255,.06) 30%,rgba(215,255,63,.75) 60%,rgba(255,255,255,.06) 85%,rgba(255,30,60,.85));
-  animation:rotateBorder 8s linear infinite;
-  box-shadow:0 40px 100px -45px rgba(0,0,0,1),0 0 55px -24px rgba(255,30,60,.45);
-  opacity:0;transform:translateY(20px);animation:rotateBorder 8s linear infinite,fadeUp .9s var(--ease) .35s forwards;
-}
-@property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
-@keyframes rotateBorder{to{--angle:360deg}}
-.box-inner{
-  border-radius:26px;padding:26px 24px;position:relative;overflow:hidden;
-  background:radial-gradient(circle at 50% 0%,rgba(255,30,60,.11),transparent 55%),var(--panel);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-}
-
-/* TABS */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
-.tab{
-  padding:14px 8px;border-radius:13px;cursor:pointer;text-align:center;
-  background:#09090e;border:1px solid var(--line);color:var(--mute);
-  font-family:var(--tech);font-weight:700;font-size:16px;letter-spacing:.06em;
-  transition:all .25s var(--ease);position:relative;overflow:hidden;user-select:none;
-}
-.tab:hover{color:#fff;border-color:rgba(255,255,255,.22);transform:translateY(-2px)}
-.tab.active{
-  background:linear-gradient(135deg,var(--crimson),#b80d26);
-  color:#fff;border-color:var(--crimson-bright);
-  box-shadow:0 12px 28px -12px rgba(255,30,60,.85),inset 0 1px 0 rgba(255,255,255,.25);
-}
-
-/* HEADINGS & TEXT */
-h3{
-  font-family:var(--heading);font-weight:900;
-  font-size:clamp(17px,2.5vw,22px);color:#fff;margin-bottom:12px;
-  letter-spacing:.05em;text-shadow:0 0 20px rgba(255,30,60,.3);
-}
-label{
-  display:block;text-align:left;font-family:var(--mono);font-weight:700;
-  font-size:16px;letter-spacing:.1em;color:var(--lime);margin-top:14px;
-  text-shadow:0 0 10px rgba(215,255,63,.25);
-}
-input,select{
-  width:100%;padding:15px;border-radius:13px;border:1px solid rgba(255,255,255,.11);
-  background:#07070b;color:#fff;margin:7px 0 12px;outline:none;
-  font-family:var(--tech);font-weight:700;font-size:13.5px;
-  transition:border-color .2s,box-shadow .2s,background .2s;
-}
-input:focus,select:focus{
-  border-color:var(--lime);
-  box-shadow:0 0 0 3px rgba(215,255,63,.14),0 0 24px -10px rgba(215,255,63,.65);
-  background:#0a0a10;
-}
-input::placeholder{color:#5a6068}
-input[readonly]{background:#0e0e14;color:#9aa0a6;font-family:var(--mono);font-size:12px}
-small{color:var(--mute);font-size:11px;letter-spacing:.02em;font-weight:600}
-
-.note,.pairNote,.deleteWarn{
-  padding:13px 15px;border-radius:13px;margin:12px 0;font-size:12.5px;line-height:1.7;
-  background:rgba(215,255,63,.07);border:1px solid var(--line-lime);color:#e6f6b3;
-  box-shadow:inset 0 0 24px -18px rgba(215,255,63,.9);
-}
-.deleteWarn{background:rgba(255,30,60,.10);border-color:var(--line-crimson);color:#ffb3bf}
-
-/* BUTTONS */
-button,.btn{
-  width:100%;padding:15px 16px;border:none;border-radius:13px;cursor:pointer;
-  font-family:var(--tech);font-weight:700;font-size:12px;letter-spacing:.08em;
-  transition:transform .22s var(--spring),box-shadow .25s,filter .2s;
-  margin:6px 0;position:relative;overflow:hidden;user-select:none;
-}
-button:hover:not(:disabled){transform:translateY(-3px)}
-button:active:not(:disabled){transform:scale(.97)}
-button:disabled{opacity:.55;cursor:not-allowed}
-.green,.orange{
-  background:linear-gradient(135deg,#e4ff6b,var(--lime) 45%,#9dcc16);color:#07080a;
-  box-shadow:0 12px 28px -14px rgba(215,255,63,.8),inset 0 1px 0 rgba(255,255,255,.5);
-}
-.green:hover:not(:disabled),.orange:hover:not(:disabled){
-  box-shadow:0 18px 36px -14px rgba(215,255,63,.95);
-}
-.yellow{background:linear-gradient(135deg,#ffe27a,#d49b00);color:#07080a}
-.dark{
-  background:linear-gradient(135deg,#ff2b47,#b30c23);
-  color:#fff;
-  border:1px solid #ff4d68;
-  box-shadow:0 12px 28px -14px rgba(255,30,60,.85);
-}
-.blue:hover:not(:disabled),.dark:hover:not(:disabled){border-color:var(--lime);background:#181a22}
-.whatsapp{
-  background:linear-gradient(135deg,#1e9e5a,#25d366);color:#fff;
-  box-shadow:0 12px 28px -14px rgba(37,211,102,.75);
-}
-.deleteBtn{
-  background:linear-gradient(135deg,#ff2b47,#b30c23);color:#fff;
-  box-shadow:0 12px 28px -14px rgba(255,30,60,.85),inset 0 1px 0 rgba(255,255,255,.2);
-}
-
-/* RIPPLE */
-.ripple{
-  position:absolute;border-radius:50%;background:rgba(255,255,255,.38);
-  transform:scale(0);pointer-events:none;animation:rippleOut .65s ease-out forwards;
-}
-@keyframes rippleOut{to{transform:scale(3.5);opacity:0}}
-
-/* PAIR IFRAME */
-.pairFrameBox{
-  width:100%;height:600px;min-height:420px;border-radius:18px;overflow:hidden;
-  border:1px solid var(--line-crimson);background:#fff;
-  box-shadow:0 0 42px -16px rgba(255,30,60,.75),inset 0 0 0 1px rgba(255,255,255,.08);
-  text-transform:none;
-}
-.pairFrameBox iframe{width:100%;height:100%;border:none}
-
-/* STATUS + PROGRESS */
-.progress{
-  width:100%;height:11px;background:#14151c;border-radius:99px;overflow:hidden;
-  margin:12px 0;display:none;border:1px solid var(--line);
-}
-.progress div{
-  height:100%;width:0%;background:linear-gradient(90deg,var(--crimson),var(--lime));
-  box-shadow:0 0 18px rgba(215,255,63,.55);transition:width .45s var(--ease);
-}
-#status{
-  margin-top:14px;padding:16px;border-radius:15px;display:none;
-  background:#07070b;border:1px solid var(--line-crimson);color:#ffb0bc;
-  font-family:var(--mono);font-weight:700;font-size:15px;line-height:1.85;
-  white-space:pre-line;
-  box-shadow:inset 0 0 30px -18px rgba(255,30,60,.8);
-  animation:panelIn .35s var(--ease) both;
-  text-transform:none;
-  font-variant-caps:small-caps;
-}
-@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.step{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-.step.done{color:var(--lime)}
-.step.active{color:var(--gold)}
-
-/* ENV BOX */
-.envbox{
-  background:#07070b;border:1px solid var(--line);border-radius:18px;
-  padding:18px;margin-top:14px;display:none;animation:panelIn .35s var(--ease) both;
-}
-.var-title{
-  color:var(--lime);font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.12em;
-  margin:18px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);
-  text-shadow:0 0 12px rgba(215,255,63,.3);
-}
-
-/* FOOTER */
-.footer{
-  max-width:1160px;margin:34px auto 0;padding-top:20px;
-  border-top:1px solid var(--line);text-align:center;font-size:15px;color:var(--mute);
-}
-.footer b{color:var(--crimson-bright);font-weight:900}
-.footer button{max-width:340px;margin:12px auto 0}
-
-/* TOAST */
-.toast-wrap{position:fixed;left:50%;bottom:24px;z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;transform:translateX(-50%);pointer-events:none}
-.toast{
-  padding:12px 20px;border-radius:13px;background:rgba(14,14,20,.96);
-  border:1px solid var(--line-lime);color:#fff;font-family:var(--mono);font-weight:700;font-size:12px;
-  box-shadow:0 20px 40px -18px rgba(0,0,0,1);animation:toastIn .35s var(--spring) both;
-}
-@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
-
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-
-/* RESPONSIVE */
-@media(max-width:860px){
-  .hero{grid-template-columns:1fr}
-  .feature-strip{grid-template-columns:1fr}
-  .tabs{grid-template-columns:repeat(2,1fr)}
-  .pairFrameBox{height:520px}
-  body{padding:18px 14px 34px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-}
-
-.admin-wrap{max-width:1160px;margin:0 auto}
-.admin-panel{max-width:1160px;margin:0 auto;padding:2px;border-radius:28px;background:conic-gradient(from var(--angle,0deg),rgba(255,30,60,.85),rgba(255,255,255,.06) 30%,rgba(215,255,63,.75) 60%,rgba(255,255,255,.06) 85%,rgba(255,30,60,.85));animation:rotateBorder 8s linear infinite;box-shadow:0 40px 100px -45px #000,0 0 55px -24px rgba(255,30,60,.45)}
-.admin-inner{border-radius:26px;padding:26px 24px;background:radial-gradient(circle at 50% 0%,rgba(255,30,60,.11),transparent 55%),var(--panel);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.admin-heading{font-family:var(--heading);font-size:clamp(22px,4vw,34px);text-align:center;color:#fff;margin:0 0 20px;text-shadow:0 0 22px rgba(255,30,60,.45)}
-.admin-login{max-width:560px;margin:0 auto 22px}
-.admin-login input{font-size:15px}
-.admin-login button{background:linear-gradient(135deg,#ff2b47,#b30c23);color:#fff;border:1px solid #ff4d68;box-shadow:0 12px 28px -14px rgba(255,30,60,.85)}
-#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{background:linear-gradient(145deg,rgba(24,18,23,.98),rgba(8,8,13,.98));padding:18px;border-radius:18px;margin:0;border:1px solid var(--line-crimson);border-left:3px solid var(--crimson);box-shadow:0 18px 40px -28px rgba(255,30,60,.65);min-width:0;animation:panelIn .35s var(--ease) both}
-.card b{color:var(--lime);font-family:var(--heading);font-size:16px;overflow-wrap:anywhere}
-.card small{display:inline-block;color:var(--mute);font-family:var(--mono);font-size:11px;margin-top:8px}
-.card .btn-row{display:flex;gap:9px;margin-top:12px}
-.card button{font-size:12px;padding:13px 10px}
-.btn-edit{background:linear-gradient(135deg,#ffe27a,#d49b00);color:#07080a}
-.btn-del{background:linear-gradient(135deg,#ff2b47,#b30c23);color:#fff}
-.edit-box{background:rgba(3,3,7,.75);padding:14px;border:1px solid var(--line-lime);border-radius:14px;margin-top:14px;display:none}
-.btn-save{background:linear-gradient(135deg,#e4ff6b,var(--lime) 45%,#9dcc16);color:#07080a}
-#list>p{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px;border:1px dashed var(--line);border-radius:14px}
-@media(max-width:700px){#list{grid-template-columns:1fr}.admin-inner{padding:19px 14px}.card .btn-row{gap:7px}.card button{font-size:10px;padding:12px 6px}}
-</style></head><body>
-<div class="bg-layer"></div><div class="bg-grid"></div><div class="bg-grain"></div><canvas id="vipCanvas"></canvas>
-<header class="topbar">
-<a class="brand" href="#"><span class="brand-symbol">M</span><span class="brand-name"><b>MR SAQLAIN 💀🇦🇱</b><span>ADMIN CONTROL PANEL</span></span></a>
-<span class="status-pill"><i class="status-dot"></i> VIP ADMIN · ONLINE</span>
-</header>
-<section class="hero">
-<div class="hero-main"><span class="kicker">⚡ ADMINISTRATOR CONTROL CENTER</span><h1>BOT MANAGEMENT<span>LIVE CONTROL SYSTEM</span></h1><p>View, edit and manage your connected bots from one premium dashboard.</p></div>
-</div>
-<main class="admin-panel"><div class="admin-inner">
-<h2 class="admin-heading">👑 ADMIN PANEL</h2>
-<div class="admin-login"><label for="pass">🔐 ADMIN PASSWORD</label><input id="pass" type="password" placeholder="Enter Admin Password"><button onclick="loadLogs()">🔓 VIEW BOTS</button></div>
-<div id="list"><p>Enter your admin password to load bots.</p></div>
-</div></main>
-<footer class="footer"><p>Made With ❤️ By <b>MR SAQLAIN</b> · ADMIN CONTROL PANEL</p></footer>
+body{background:#0f0f0f;color:#fff;font-family:sans-serif;padding:15px}
+h2{text-align:center;color:#00ff88}
+input,button{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:none;box-sizing:border-box}
+button{background:#00ff88;font-weight:bold;cursor:pointer}
+.card{background:#1a1a1a;padding:12px;border-radius:10px;margin:10px 0;border-left:4px solid #00ff88}
+.card b{color:#00ff88}
+small{color:#aaa}
+.edit-box{background:#222;padding:10px;border-radius:8px;margin-top:10px;display:none}
+.btn-row{display:flex;gap:8px}
+.btn-edit{background:#ffaa00}
+.btn-del{background:#ff4444;color:#fff}
+.btn-save{background:#00ff88}
+</style></head>
+<body>
+<h2>👑 ADMIN PANEL</h2>
+<input id="pass" type="password" placeholder="Enter Admin Password">
+<button onclick="loadLogs()">🔓 VIEW BOTS</button>
+<div id="list"></div>
 <script>
 let currentPass = '';
 let autoRefresh = null;
-let authRequestId = 0;
 
-function clearBotView(message = 'Enter your admin password to load bots.') {
-  currentPass = '';
-  if (autoRefresh) {
-    clearInterval(autoRefresh);
-    autoRefresh = null;
+async function loadLogs(){
+  currentPass = document.getElementById('pass').value;
+  if(!currentPass) return alert('Password likho pehle!');
+  let r = await fetch('/api/admin-list?password=' + currentPass);
+  let d = await r.json();
+  if(!d.success) return alert(d.error || 'Wrong Password');
+
+  // Pehle /api/admin-list se aaya, agar khali hai to purane /api/admin se try karo
+  let logs = d.bots || d.logs || [];
+  document.getElementById('list').innerHTML = logs.map((l,i)=>`
+    <div class="card" id="card-${l.app}">
+      <b>📛 ${l.app}</b><br>
+      👑 SUDO: ${l.sudo}<br>
+      <small>🕒 ${l.time} | ${l.status}</small>
+      <div class="btn-row">
+        <button class="btn-edit" onclick="showEdit(${i})">✏️ EDIT BOT</button>
+        <button class="btn-del" onclick="deleteBot('${l.app}')">🗑️ DELETE</button>
+      </div>
+      <div class="edit-box" id="edit-${i}">
+        <input id="sudo-${i}" placeholder="New SUDO Number" value="${l.sudo}">
+        <input id="sess-${i}" placeholder="New SESSION_ID (if you want to change)">
+        <button class="btn-save" onclick="saveEdit('${l.app}', ${i})">💾 SAVE CHANGES</button>
+      </div>
+    </div>`).join('') || '<p>No Bots Yet</p>';
+
+  // LIVE SYNC - Har 5 second baad khud check karega
+  if(!autoRefresh){
+    autoRefresh = setInterval(() => {
+      loadLogsSilent();
+    }, 5000);
   }
-  document.getElementById('list').innerHTML = `<p>${message}</p>`;
 }
 
-function renderBots(logs) {
+async function loadLogsSilent(){
+  if(!currentPass) return;
+  let r = await fetch('/api/admin-list?password=' + currentPass);
+  let d = await r.json();
+  if(!d.success) return;
+  let logs = d.bots || d.logs || [];
   document.getElementById('list').innerHTML = logs.map((l,i)=>`
     <div class="card" id="card-${l.app}">
       <b>📛 ${l.app}</b><br>
@@ -480,92 +80,14 @@ function renderBots(logs) {
     </div>`).join('') || '<p>No Bots Yet</p>';
 }
 
-async function loadLogs(){
-  const password = document.getElementById('pass').value.trim();
-  const requestId = ++authRequestId;
-
-  // Har nayi login attempt par purani bot list aur live refresh foran band.
-  clearBotView('Checking password...');
-  if (!password) {
-    document.getElementById('list').innerHTML = '<p>Please enter your admin password.</p>';
-    return alert('Please Type Your Password');
-  }
-
-  try {
-    const r = await fetch('/api/admin-list?password=' + encodeURIComponent(password), {
-      cache: 'no-store'
-    });
-    const d = await r.json();
-
-    // Agar is darmiyan nayi attempt hui ho to purana response ignore karo.
-    if (requestId !== authRequestId) return;
-
-    if (!r.ok || d.success !== true) {
-      document.getElementById('pass').value = '';
-      clearBotView('Access denied. Enter the correct admin password.');
-      return alert(d.error || 'Wrong Password');
-    }
-
-    currentPass = password;
-    renderBots(d.bots || d.logs || []);
-
-    if (!autoRefresh) {
-      autoRefresh = setInterval(loadLogsSilent, 5000);
-    }
-  } catch (err) {
-    if (requestId === authRequestId) {
-      document.getElementById('pass').value = '';
-      clearBotView('Could not verify password. Please try again.');
-      alert('Unable to verify password. Please try again.');
-    }
-  }
-}
-
-async function loadLogsSilent(){
-  if (!currentPass) return;
-  const password = currentPass;
-  const requestId = authRequestId;
-
-  try {
-    const r = await fetch('/api/admin-list?password=' + encodeURIComponent(password), {
-      cache: 'no-store'
-    });
-    const d = await r.json();
-
-    if (requestId !== authRequestId || password !== currentPass) return;
-
-    if (!r.ok || d.success !== true) {
-      authRequestId++;
-      document.getElementById('pass').value = '';
-      clearBotView('Session expired or access denied. Please log in again.');
-      return;
-    }
-
-    renderBots(d.bots || d.logs || []);
-  } catch (err) {
-    // Network error par purani list ko visible rehne na dein.
-    if (requestId === authRequestId) {
-      authRequestId++;
-      clearBotView('Connection lost. Please log in again.');
-    }
-  }
-}
-
-// Password badalte hi previous authenticated view invalidate kar do.
-document.getElementById('pass').addEventListener('input', () => {
-  authRequestId++;
-  clearBotView('Press VIEW BOTS to verify your password.');
-});
-
 function showEdit(i){
   let el = document.getElementById('edit-'+i);
   el.style.display = el.style.display === 'block' ? 'none' : 'block';
 }
 async function saveEdit(app, i){
-  if (!currentPass) return alert('Please log in first.');
   let newSudo = document.getElementById('sudo-'+i).value;
   let newSession = document.getElementById('sess-'+i).value;
-  let r = await fetch('/api/admin?password=' + encodeURIComponent(currentPass), {
+  let r = await fetch('/api/admin?password=' + currentPass, {
     method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify({ app, newSudo, newSession, action: 'edit' })
   });
@@ -574,10 +96,9 @@ async function saveEdit(app, i){
   if(d.success) loadLogs();
 }
 async function deleteBot(app){
-  if (!currentPass) return alert('Please log in first.');
-  if(!confirm(app + ' Do You Want to delete this bot')) return;
+  if(!confirm(app + ' ko DELETE karna hai? Heroku + Admin Panel dono se delete ho jayega!')) return;
   document.getElementById('card-'+app)?.remove();
-  let r = await fetch('/api/admin?password=' + encodeURIComponent(currentPass), {
+  let r = await fetch('/api/admin?password=' + currentPass, {
     method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify({ app, action: 'delete' })
   });
