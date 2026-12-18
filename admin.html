@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><title>Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#0f0f0f;color:#fff;font-family:sans-serif;padding:15px}
+h2{text-align:center;color:#00ff88}
+input,button{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:none}
+button{background:#00ff88;font-weight:bold}
+.card{background:#1a1a1a;padding:12px;border-radius:10px;margin:10px 0;border-left:4px solid #00ff88}
+.card b{color:#00ff88}
+small{color:#aaa}
+</style></head>
+<body>
+<h2>👑 ADMIN PANEL</h2>
+<input id="pass" type="password" placeholder="Enter Admin Password">
+<button onclick="loadLogs()">🔓 VIEW BOTS</button>
+<div id="list"></div>
+<script>
+async function loadLogs(){
+  let p=document.getElementById('pass').value;
+  let r=await fetch('/api/admin?password='+p);
+  let d=await r.json();
+  if(!d.success) return alert(d.error || 'Wrong Password');
+  document.getElementById('list').innerHTML = d.logs.map(l=>`
+    <div class="card">
+      <b>📛 ${l.app}</b><br>
+      👑 SUDO: ${l.sudo}<br>
+      <small>🕒 ${l.time} | ${l.status}</small>
+    </div>`).join('') || '<p>No Bots Yet</p>';
+}
+</script>
+</body></html>
