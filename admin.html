@@ -22,12 +22,48 @@ small{color:#aaa}
 <div id="list"></div>
 <script>
 let currentPass = '';
+let autoRefresh = null;
+
 async function loadLogs(){
   currentPass = document.getElementById('pass').value;
-  let r = await fetch('/api/admin?password=' + currentPass);
+  if(!currentPass) return alert('Password likho pehle!');
+  let r = await fetch('/api/admin-list?password=' + currentPass);
   let d = await r.json();
   if(!d.success) return alert(d.error || 'Wrong Password');
-  document.getElementById('list').innerHTML = d.logs.map((l,i)=>`
+
+  // Pehle /api/admin-list se aaya, agar khali hai to purane /api/admin se try karo
+  let logs = d.bots || d.logs || [];
+  document.getElementById('list').innerHTML = logs.map((l,i)=>`
+    <div class="card" id="card-${l.app}">
+      <b>📛 ${l.app}</b><br>
+      👑 SUDO: ${l.sudo}<br>
+      <small>🕒 ${l.time} | ${l.status}</small>
+      <div class="btn-row">
+        <button class="btn-edit" onclick="showEdit(${i})">✏️ EDIT BOT</button>
+        <button class="btn-del" onclick="deleteBot('${l.app}')">🗑️ DELETE</button>
+      </div>
+      <div class="edit-box" id="edit-${i}">
+        <input id="sudo-${i}" placeholder="New SUDO Number" value="${l.sudo}">
+        <input id="sess-${i}" placeholder="New SESSION_ID (if you want to change)">
+        <button class="btn-save" onclick="saveEdit('${l.app}', ${i})">💾 SAVE CHANGES</button>
+      </div>
+    </div>`).join('') || '<p>No Bots Yet</p>';
+
+  // LIVE SYNC - Har 5 second baad khud check karega
+  if(!autoRefresh){
+    autoRefresh = setInterval(() => {
+      loadLogsSilent();
+    }, 5000);
+  }
+}
+
+async function loadLogsSilent(){
+  if(!currentPass) return;
+  let r = await fetch('/api/admin-list?password=' + currentPass);
+  let d = await r.json();
+  if(!d.success) return;
+  let logs = d.bots || d.logs || [];
+  document.getElementById('list').innerHTML = logs.map((l,i)=>`
     <div class="card" id="card-${l.app}">
       <b>📛 ${l.app}</b><br>
       👑 SUDO: ${l.sudo}<br>
@@ -43,6 +79,7 @@ async function loadLogs(){
       </div>
     </div>`).join('') || '<p>No Bots Yet</p>';
 }
+
 function showEdit(i){
   let el = document.getElementById('edit-'+i);
   el.style.display = el.style.display === 'block' ? 'none' : 'block';
@@ -60,7 +97,6 @@ async function saveEdit(app, i){
 }
 async function deleteBot(app){
   if(!confirm(app + ' ko DELETE karna hai? Heroku + Admin Panel dono se delete ho jayega!')) return;
-  // Pehle screen se hi gayab kar do, taake lage delete ho gaya
   document.getElementById('card-'+app)?.remove();
   let r = await fetch('/api/admin?password=' + currentPass, {
     method: 'POST', headers: {'Content-Type':'application/json'},
