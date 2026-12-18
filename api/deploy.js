@@ -70,7 +70,7 @@ export default async function handler(req, res){
     });
 
     // ===== STEP 5: BOT CODE DEPLOY KARO (GitHub se) =====
-    const REPO_TARBALL = 'https://github.com/SaqlainX-Levanter/Levanter/tarball/main';
+    const REPO_TARBALL = 'https://github.com/MR-SAQLAIN/levanter-deploy';
 
     await fetch(`https://api.heroku.com/apps/${appName}/builds`, {
       method: 'POST',
