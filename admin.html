@@ -5,13 +5,15 @@
 body{background:#0f0f0f;color:#fff;font-family:sans-serif;padding:15px}
 h2{text-align:center;color:#00ff88}
 input,button{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:none;box-sizing:border-box}
-button{background:#00ff88;font-weight:bold}
+button{background:#00ff88;font-weight:bold;cursor:pointer}
 .card{background:#1a1a1a;padding:12px;border-radius:10px;margin:10px 0;border-left:4px solid #00ff88}
 .card b{color:#00ff88}
 small{color:#aaa}
-.edit-box{display:none;background:#222;padding:10px;border-radius:8px;margin-top:10px}
-.edit-btn{background:#ffaa00 !important;margin-top:8px}
-.save-btn{background:#00ff88 !important}
+.edit-box{background:#222;padding:10px;border-radius:8px;margin-top:10px;display:none}
+.btn-row{display:flex;gap:8px}
+.btn-edit{background:#ffaa00}
+.btn-del{background:#ff4444;color:#fff}
+.btn-save{background:#00ff88}
 </style></head>
 <body>
 <h2>👑 ADMIN PANEL</h2>
@@ -19,32 +21,53 @@ small{color:#aaa}
 <button onclick="loadLogs()">🔓 VIEW BOTS</button>
 <div id="list"></div>
 <script>
+let currentPass = '';
 async function loadLogs(){
-  let p=document.getElementById('pass').value;
-  let r=await fetch('/api/admin?password='+p);
-  let d=await r.json();
+  currentPass = document.getElementById('pass').value;
+  let r = await fetch('/api/admin?password=' + currentPass);
+  let d = await r.json();
   if(!d.success) return alert(d.error || 'Wrong Password');
   document.getElementById('list').innerHTML = d.logs.map((l,i)=>`
-    <div class="card">
+    <div class="card" id="card-${l.app}">
       <b>📛 ${l.app}</b><br>
       👑 SUDO: ${l.sudo}<br>
-      <small>🕒 ${l.time} | ${l.status}</small><br>
-      <button class="edit-btn" onclick="document.getElementById('edit${i}').style.display='block'">✏️ EDIT BOT</button>
-      <div class="edit-box" id="edit${i}">
-        <input id="sudo${i}" placeholder="New SUDO Number" value="${l.sudo}">
-        <input id="sess${i}" placeholder="New SESSION_ID (if you want to change)">
-        <button class="save-btn" onclick="saveEdit('${l.app}',${i})">💾 SAVE CHANGES</button>
+      <small>🕒 ${l.time} | ${l.status}</small>
+      <div class="btn-row">
+        <button class="btn-edit" onclick="showEdit(${i})">✏️ EDIT BOT</button>
+        <button class="btn-del" onclick="deleteBot('${l.app}')">🗑️ DELETE</button>
+      </div>
+      <div class="edit-box" id="edit-${i}">
+        <input id="sudo-${i}" placeholder="New SUDO Number" value="${l.sudo}">
+        <input id="sess-${i}" placeholder="New SESSION_ID (if you want to change)">
+        <button class="btn-save" onclick="saveEdit('${l.app}', ${i})">💾 SAVE CHANGES</button>
       </div>
     </div>`).join('') || '<p>No Bots Yet</p>';
 }
-async function saveEdit(app,i){
-  let p=document.getElementById('pass').value;
-  let sudo=document.getElementById('sudo'+i).value;
-  let sess=document.getElementById('sess'+i).value;
-  if(!confirm('Do you want to update '+app+'?')) return;
-  let r=await fetch('/api/edit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:p,app,sudo,session_id:sess})});
-  let d=await r.json();
-  alert(d.success ? d.message : d.error);
+function showEdit(i){
+  let el = document.getElementById('edit-'+i);
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+async function saveEdit(app, i){
+  let newSudo = document.getElementById('sudo-'+i).value;
+  let newSession = document.getElementById('sess-'+i).value;
+  let r = await fetch('/api/admin?password=' + currentPass, {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ app, newSudo, newSession, action: 'edit' })
+  });
+  let d = await r.json();
+  alert(d.msg || d.error);
+  if(d.success) loadLogs();
+}
+async function deleteBot(app){
+  if(!confirm(app + ' ko DELETE karna hai? Heroku + Admin Panel dono se delete ho jayega!')) return;
+  // Pehle screen se hi gayab kar do, taake lage delete ho gaya
+  document.getElementById('card-'+app)?.remove();
+  let r = await fetch('/api/admin?password=' + currentPass, {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ app, action: 'delete' })
+  });
+  let d = await r.json();
+  alert(d.msg || d.error);
   if(d.success) loadLogs();
 }
 </script>
