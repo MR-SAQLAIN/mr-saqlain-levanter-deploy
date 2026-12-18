@@ -4,11 +4,14 @@
 <style>
 body{background:#0f0f0f;color:#fff;font-family:sans-serif;padding:15px}
 h2{text-align:center;color:#00ff88}
-input,button{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:none}
+input,button{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:none;box-sizing:border-box}
 button{background:#00ff88;font-weight:bold}
 .card{background:#1a1a1a;padding:12px;border-radius:10px;margin:10px 0;border-left:4px solid #00ff88}
 .card b{color:#00ff88}
 small{color:#aaa}
+.edit-box{display:none;background:#222;padding:10px;border-radius:8px;margin-top:10px}
+.edit-btn{background:#ffaa00 !important;margin-top:8px}
+.save-btn{background:#00ff88 !important}
 </style></head>
 <body>
 <h2>👑 ADMIN PANEL</h2>
@@ -21,13 +24,28 @@ async function loadLogs(){
   let r=await fetch('/api/admin?password='+p);
   let d=await r.json();
   if(!d.success) return alert(d.error || 'Wrong Password');
-  document.getElementById('list').innerHTML = d.logs.map(l=>`
+  document.getElementById('list').innerHTML = d.logs.map((l,i)=>`
     <div class="card">
       <b>📛 ${l.app}</b><br>
       👑 SUDO: ${l.sudo}<br>
-      <small>🕒 ${l.time} | ${l.status}</small>
+      <small>🕒 ${l.time} | ${l.status}</small><br>
+      <button class="edit-btn" onclick="document.getElementById('edit${i}').style.display='block'">✏️ EDIT BOT</button>
+      <div class="edit-box" id="edit${i}">
+        <input id="sudo${i}" placeholder="New SUDO Number" value="${l.sudo}">
+        <input id="sess${i}" placeholder="New SESSION_ID (if you want to change)">
+        <button class="save-btn" onclick="saveEdit('${l.app}',${i})">💾 SAVE CHANGES</button>
+      </div>
     </div>`).join('') || '<p>No Bots Yet</p>';
+}
+async function saveEdit(app,i){
+  let p=document.getElementById('pass').value;
+  let sudo=document.getElementById('sudo'+i).value;
+  let sess=document.getElementById('sess'+i).value;
+  if(!confirm('Do you want to update '+app+'?')) return;
+  let r=await fetch('/api/edit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:p,app,sudo,session_id:sess})});
+  let d=await r.json();
+  alert(d.success ? d.message : d.error);
+  if(d.success) loadLogs();
 }
 </script>
 </body></html>
-
