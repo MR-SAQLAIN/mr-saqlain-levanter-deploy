@@ -1,23 +1,27 @@
 export default async function handler(req, res){
-  const KEY = process.env.HEROKU_API_KEY; // SIRF YEHI SAHI HAI
+  const pass = req.query.password || '';
+  const ADMIN_PASS = process.env.ADMIN_PASSWORD;
+
+  // Agar Vercel me Password set hi nahi hai to bhi Bots mat dikhao
+  if(!ADMIN_PASS) return res.json({ success: false, error: 'ADMIN_PASSWORD Vercel me set nahi hai!' });
+  if(pass !== ADMIN_PASS) return res.json({ success: false, error: 'Wrong Password' });
+
+  const KEY = process.env.HEROKU_API_KEY;
   const UPSTASH_URL = process.env.UPSTASH_REDIS_REST_URL;
   const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
-
-  if(!KEY) return res.json({ success: false, error: 'HEROKU_API_KEY Vercel me nahi hai!' });
 
   try{
     const hRes = await fetch('https://api.heroku.com/apps', {
       headers: { 'Authorization': `Bearer ${KEY}`, 'Accept': 'application/vnd.heroku+json; version=3' }
     });
     const hApps = await hRes.json();
-    const liveNames = hApps.map(a => a.name);
+    const liveNames = Array.isArray(hApps) ? hApps.map(a => a.name) : [];
 
     const uRes = await fetch(UPSTASH_URL + '/lrange/bot_logs/0/-1', {
       headers: { Authorization: 'Bearer ' + UPSTASH_TOKEN }
     });
     const uData = await uRes.json();
     const logs = uData.result || [];
-
     let finalLogs = [];
     for(let logStr of logs){
       try{
