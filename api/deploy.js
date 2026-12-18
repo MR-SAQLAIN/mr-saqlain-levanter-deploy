@@ -5,7 +5,13 @@ export default async function handler(req, res) {
   if (!app_name) return res.status(400).json({ error: 'App Name required' });
   if (!sudo) return res.json({ success: false, error: 'SUDO / Owner Number Required! Please Enter Your WhatsApp Number.' });
 
-  const FINAL_SUDO = String(sudo).replace(/[^0-9]/g, '');
+  // ✅ FIX - comma والا SUDO اب صحیح رہے گا
+  // پہلے comma سے توڑو، ہر نمبر صاف کرو، پھر comma سے ہی جوڑو
+  const FINAL_SUDO = String(sudo)
+    .split(',')
+    .map(n => n.trim().replace(/[^0-9]/g, ''))
+    .filter(n => n !== '')
+    .join(',');
 
   let cleanName = app_name.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
   if (cleanName.length < 3) return res.json({ success: false, error: 'Invalid App Name' });
