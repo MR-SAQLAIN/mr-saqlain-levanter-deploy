@@ -75,3 +75,4 @@ export default async function handler(req, res) {
     return res.json({ success: true, app: cleanName, setup_id: setup.id });
   } catch (e) { return res.json({ success: false, error: e.message }); }
 }
+
